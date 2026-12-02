@@ -1,22 +1,13 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ShieldAlert } from "lucide-react";
 import Link from "next/link";
-import localFont from "next/font/local";
 import HowItWorks from "@/components/HowItWorks";
-
-const instrumentSerif = localFont({
-  src: [
-    { path: "./fonts/instrument-serif-regular.ttf", weight: "400", style: "normal" },
-    { path: "./fonts/instrument-serif-italic.ttf", weight: "400", style: "italic" },
-  ],
-  display: "swap",
-});
 
 export default function HomePage() {
   return (
     <main id="main-content" tabIndex={-1} className="home-page">
       <section className="site-frame home-hero">
         <div className="hero-copy">
-          <h1 className={instrumentSerif.className}>Know what’s<br className="hero-break" /> on your <em>plate.</em></h1>
+          <h1>Know what’s<br className="hero-break" /> on your <em>plate.</em></h1>
           <p>Compare recipes against the allergens you avoid. See which ingredients match and find substitutions in the recipe network.</p>
           <Link href="/recipes" className="action-button">
             Explore Recipe Network <ArrowRight size={17} aria-hidden="true" />

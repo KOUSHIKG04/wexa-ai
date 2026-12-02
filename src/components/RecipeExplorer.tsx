@@ -8,7 +8,17 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useRef, useState, type MouseEvent } from "react";
+import { Card } from "@/components/ui/card";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 import { applyProfile, profileQuery } from "@/lib/recipe-profile";
 import { ALLERGENS, type RecipeEntry, type RecipeSummary } from "@/lib/types";
 
@@ -22,7 +32,8 @@ interface RecipeExplorerProps {
 export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExplorerProps) {
   const [selectedAllergens, setSelectedAllergens] = useState(initialAllergens);
   const [search, setSearch] = useState("");
-  const [visibleLimit, setVisibleLimit] = useState(pageSize);
+  const [requestedPage, setPage] = useState(1);
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
 
   const visibleRecipes = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
@@ -36,12 +47,24 @@ export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExpl
     setSelectedAllergens((current) => current.includes(allergen)
       ? current.filter((item) => item !== allergen)
       : [...current, allergen]);
-    setVisibleLimit(pageSize);
+    setPage(1);
   }
 
   function updateSearch(value: string) {
     setSearch(value);
-    setVisibleLimit(pageSize);
+    setPage(1);
+  }
+
+  const pageCount = Math.ceil(visibleRecipes.length / pageSize);
+  const page = Math.min(requestedPage, Math.max(1, pageCount));
+  const pageStart = (page - 1) * pageSize;
+  const pageEnd = Math.min(pageStart + pageSize, visibleRecipes.length);
+
+  function changePage(nextPage: number) {
+    if (nextPage === page || nextPage < 1 || nextPage > pageCount) return;
+    setPage(nextPage);
+    resultsHeading.current?.focus({ preventScroll: true });
+    resultsHeading.current?.scrollIntoView({ block: "start" });
   }
 
   const hasProfile = selectedAllergens.length > 0;
@@ -58,7 +81,7 @@ export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExpl
         <aside className="profile-panel" aria-labelledby="profile-title">
           <div className="profile-heading">
             <h2 id="profile-title"><ShieldCheck size={19} aria-hidden="true" /> Allergen profile</h2>
-            {hasProfile && <button type="button" className="text-button" onClick={() => { setSelectedAllergens([]); setVisibleLimit(pageSize); }}>Clear</button>}
+            {hasProfile && <button type="button" className="text-button" onClick={() => { setSelectedAllergens([]); setPage(1); }}>Clear</button>}
           </div>
           <p>Check everything you want to avoid.</p>
           <div className="allergen-options" role="group" aria-labelledby="profile-title">
@@ -78,7 +101,7 @@ export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExpl
 
         <section className="recipe-results" aria-labelledby="results-title">
           <div className="results-toolbar">
-            <h2 id="results-title">Recipes</h2>
+            <h2 id="results-title" ref={resultsHeading} tabIndex={-1}>Recipes</h2>
             <div className="search-field">
               <Search size={18} aria-hidden="true" />
               <input
@@ -101,7 +124,7 @@ export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExpl
             )}
           </div>
 
-          <div className="recipe-list">
+          <div>
             {visibleRecipes.length === 0 && (
               <div className="state-panel">
                 <h3>{search.trim() ? "No recipes match that search" : "No recipes are available"}</h3>
@@ -115,9 +138,9 @@ export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExpl
             )}
 
             {visibleRecipes.length > 0 && (
-              <ul className="recipe-rows">
-                {visibleRecipes.slice(0, visibleLimit).map((recipe) => (
-                  <RecipeRow
+              <ul className="recipe-cards" role="list">
+                {visibleRecipes.slice(pageStart, pageEnd).map((recipe) => (
+                  <RecipeCard
                     key={recipe.id}
                     recipe={recipe}
                     href={`/recipes/${encodeURIComponent(recipe.id)}${profileQuery(selectedAllergens)}`}
@@ -127,10 +150,13 @@ export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExpl
               </ul>
             )}
           </div>
-          {visibleLimit < visibleRecipes.length && (
-            <button type="button" className="action-button more-recipes" onClick={() => setVisibleLimit((limit) => limit + pageSize)}>
-              Show more recipes ({visibleLimit} of {visibleRecipes.length})
-            </button>
+          {pageCount > 1 && (
+            <div className="recipe-pagination">
+              <p className="recipe-page-range" role="status">
+                {pageStart + 1}–{pageEnd} of {visibleRecipes.length} recipes
+              </p>
+              <RecipePagination page={page} pages={pageCount} onPage={changePage} />
+            </div>
           )}
         </section>
       </div>
@@ -138,7 +164,7 @@ export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExpl
   );
 }
 
-function RecipeRow({
+function RecipeCard({
   recipe,
   href,
   hasProfile,
@@ -149,26 +175,83 @@ function RecipeRow({
 }) {
   return (
     <li>
-      <Link href={href} className="recipe-row">
-        <div className="row-title">
-          <h3>{recipe.name}</h3>
-          <p>{recipe.description}</p>
-        </div>
-        {hasProfile && (
-          <div className="row-status">
-            <span className={recipe.hasConflict ? "status-label is-conflict" : "status-label is-clear"}>
-              {recipe.hasConflict ? <ShieldAlert size={15} aria-hidden="true" /> : <ShieldCheck size={15} aria-hidden="true" />}
-              {recipe.hasConflict ? "Allergen match" : "No recorded match"}
-            </span>
-            {recipe.hasConflict && <small>{recipe.matchedAllergens.join(", ")}</small>}
+      <Link href={href} className="recipe-card-link" aria-label={`View recipe: ${recipe.name}`}>
+        <Card className="recipe-card">
+          <div className="recipe-card-meta">
+            <span>{recipe.cuisine}</span>
+            {recipe.difficulty && <span>{recipe.difficulty}</span>}
+            {recipe.prepMinutes != null && <span><Clock3 size={13} aria-hidden="true" /> {recipe.prepMinutes} min</span>}
           </div>
-        )}
-        <div className="row-meta">
-          <span>{[recipe.cuisine, recipe.difficulty].filter(Boolean).join(" · ")}</span>
-          {recipe.prepMinutes != null && <span><Clock3 size={13} aria-hidden="true" /> {recipe.prepMinutes} min</span>}
-        </div>
-        <ArrowUpRight className="row-arrow" size={18} aria-hidden="true" />
+          <h3>{recipe.name}</h3>
+          {hasProfile && (
+            <div className="recipe-card-status">
+              <span className={recipe.hasConflict ? "status-label is-conflict" : "status-label is-clear"}>
+                {recipe.hasConflict ? <ShieldAlert size={15} aria-hidden="true" /> : <ShieldCheck size={15} aria-hidden="true" />}
+                {recipe.hasConflict ? "Allergen match" : "No recorded match"}
+              </span>
+              {recipe.hasConflict && <small>{recipe.matchedAllergens.join(", ")}</small>}
+            </div>
+          )}
+          <p>{recipe.description}</p>
+          <div className="recipe-card-action">
+            View recipe <ArrowUpRight size={16} aria-hidden="true" />
+          </div>
+        </Card>
       </Link>
     </li>
+  );
+}
+
+function RecipePagination({ page, pages, onPage }: {
+  page: number;
+  pages: number;
+  onPage: (page: number) => void;
+}) {
+  const firstNearby = Math.min(Math.max(1, page - 1), pages - 2);
+  const nearby = Array.from({ length: Math.min(3, pages) }, (_, index) => Math.max(1, firstNearby) + index);
+  const links = [...new Set([1, ...nearby, pages])];
+  const handlePage = (target: number) => (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    onPage(target);
+  };
+
+  return (
+    <Pagination aria-label="Recipe pages">
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious
+            href={page > 1 ? "#results-title" : undefined}
+            aria-disabled={page === 1 || undefined}
+            tabIndex={page === 1 ? -1 : undefined}
+            onClick={page > 1 ? handlePage(page - 1) : undefined}
+          />
+        </PaginationItem>
+        {links.map((target, index) => (
+          <Fragment key={target}>
+            {index > 0 && target - links[index - 1] > 1 && (
+              <PaginationItem data-wide><PaginationEllipsis /></PaginationItem>
+            )}
+            <PaginationItem data-wide={!nearby.includes(target) || undefined}>
+              <PaginationLink
+                href="#results-title"
+                aria-label={`Page ${target}`}
+                isActive={target === page}
+                onClick={handlePage(target)}
+              >
+                {target}
+              </PaginationLink>
+            </PaginationItem>
+          </Fragment>
+        ))}
+        <PaginationItem>
+          <PaginationNext
+            href={page < pages ? "#results-title" : undefined}
+            aria-disabled={page === pages || undefined}
+            tabIndex={page === pages ? -1 : undefined}
+            onClick={page < pages ? handlePage(page + 1) : undefined}
+          />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
   );
 }

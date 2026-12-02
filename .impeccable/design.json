@@ -4,8 +4,8 @@
   "extensions": {
     "typographyMeta": {
       "display": {
-        "displayName": "Instrument Serif",
-        "purpose": "Homepage headline and italic accent."
+        "displayName": "Manrope",
+        "purpose": "Homepage headline and heavier accent word."
       },
       "body": {
         "displayName": "Manrope",
@@ -83,9 +83,9 @@
     "overview": "The homepage shows how the comparison works with a real recipe example. The Recipe Network and recipe details use a compact layout with prominent allergen matches.",
     "keyCharacteristics": [
       "Forest and off-white surfaces",
-      "Ruled recipe rows",
+      "Recipe cards with paginated results",
       "Text labels alongside status icons"
     ]
   },
-  "generatedAt": "2026-12-02T11:54:43.076Z"
+  "generatedAt": "2026-12-02T12:10:23.102Z"
 }
