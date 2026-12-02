@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx scripts/seed.ts",
+    "seed:catalog": "tsx scripts/seed.ts --catalog-only",
     "seed:reset": "tsx scripts/seed.ts --reset"
   },
   "dependencies": {

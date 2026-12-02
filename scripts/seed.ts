@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import neo4j from "neo4j-driver";
+import { seedMyPlate } from "./seed-myplate";
 
 dotenv.config({ path: ".env.local" });
 
@@ -60,6 +61,7 @@ const allergens = [
   { id: "shellfish", name: "Shellfish" },
   { id: "sesame", name: "Sesame" },
   { id: "tree-nut", name: "Tree Nut" },
+  { id: "fish", name: "Fish" },
 ] as const;
 
 const cuisines = [
@@ -288,8 +290,12 @@ function validateSeedData(): void {
 }
 
 async function seed(): Promise<void> {
-  validateSeedData();
   await driver.verifyConnectivity();
+  if (process.argv.includes("--catalog-only")) {
+    await seedMyPlate(driver, allergens);
+    return;
+  }
+  validateSeedData();
 
   const shouldReset = process.argv.includes("--reset");
 
@@ -411,23 +417,7 @@ async function seed(): Promise<void> {
     { substitutions: normalizedSubstitutions },
   );
 
-  /*
-  const nodeCount =
-    allergens.length + cuisines.length + ingredients.length + recipes.length;
-  const relationshipCount =
-    ingredientAllergens.length +
-    recipes.length +
-    recipeIngredients.length +
-    substitutions.length;
-
-  console.log("SafePlate seed data loaded successfully.");
-  console.log(`Nodes represented by this seed: ${nodeCount}`);
-  console.log(`Relationships represented by this seed: ${relationshipCount}`);
-  console.log(
-    shouldReset
-      ? "The database was reset before seeding."
-      : "Existing matching data was updated without deleting the database.",
-  );*/
+  await seedMyPlate(driver, allergens);
 }
 
 seed()

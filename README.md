@@ -36,7 +36,8 @@ follow graph-powered substitution paths.
 - Compare safe and conflicting recipes without hiding either group.
 - See which ingredients connect to selected allergens.
 - Find safe one-hop and two-hop `CAN_REPLACE` substitution paths.
-- Search recipes by name, description, or cuisine.
+- Search recipes by name, description, or cuisine. Changing the allergen profile compares the loaded catalog locally.
+- Browse 100 source-linked MyPlate Kitchen recipes in addition to the original eight after seeding.
 
 ## Graph model
 
@@ -116,8 +117,7 @@ Do not commit `.env.local`.
 npm run seed
 ```
 
-The seed uses parameterized `UNWIND` queries and `MERGE`, so it can be rerun
-without duplicating data. To clear a dedicated assignment database and reseed:
+The seed loads the original recipes and 100 additional entries. It uses parameterized `UNWIND` queries and `MERGE`, so it can be rerun without duplicating data. To add only the 100 catalog entries to an existing SafePlate graph, point `.env.local` at the intended review database and run `npm run seed:catalog`. To clear a dedicated assignment database and reseed:
 
 ```bash
 npm run seed:reset
@@ -135,9 +135,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ### Recipe safety comparison
 
-Loads every recipe and its connected allergens, then uses the parameterized
-`$excludedAllergens` list to return `hasConflict` and `matchedAllergens`. Safe
-and conflicting recipes remain visible so the user can compare them.
+Loads each recipe and its connected allergens once. The Recipe Network calculates `hasConflict` and `matchedAllergens` locally as the user changes their profile, and the recipe API applies the same comparison server-side. Matching and unmatched recipes remain visible.
 
 ### Recipe details
 
@@ -182,9 +180,11 @@ npx tsc --noEmit
 npm run build
 ```
 
-The dataset and query limits are intentionally small for the CognoDB `c0` free
-tier. The driver is reused, its connection pool is limited, and traversal depth
-and result counts are bounded.
+The catalog is cached for one minute per server instance, and recipe pages stream a loading view while graph data is retrieved. Substitution paths are bounded to two hops and 20 results.
+
+## Recipe sources
+
+The additional catalog entries use ingredient and quantity data from the [MyPlate Kitchen archive](https://myplate.food/recipes). Each entry links directly to its source for directions and preparation details. The graph records listed ingredients and possible alternatives. For ingredient labels and cross-contact guidance, see [FDA food allergy information](https://www.fda.gov/food/food-labeling-nutrition/food-allergies).
 
 ## Deployment
 

@@ -14,19 +14,10 @@ export const LIST_RECIPES_QUERY = `
     r.description AS description,
     r.difficulty AS difficulty,
     r.prepMinutes AS prepMinutes,
-    coalesce(c.name, "Other") AS cuisine,
-    recipeAllergens AS allergens,
-    any(
-      allergen IN recipeAllergens
-      WHERE allergen IN $excludedAllergens
-    ) AS hasConflict,
-    [
-      allergen IN recipeAllergens
-      WHERE allergen IN $excludedAllergens
-    ] AS matchedAllergens
+    coalesce(r.collection, c.name, "Other") AS cuisine,
+    recipeAllergens AS allergens
 
-  ORDER BY hasConflict DESC, r.name
-  LIMIT $limit
+  ORDER BY r.name, r.id
 `;
 
 export const RECIPE_DETAILS_QUERY = `
@@ -40,11 +31,13 @@ export const RECIPE_DETAILS_QUERY = `
     contains,
     collect(DISTINCT a.name) AS ingredientAllergens
 
+  ORDER BY coalesce(contains.position, 0), i.name
+
   WITH
     r,
     collect({
       id: i.id,
-      name: i.name,
+      name: coalesce(contains.displayName, i.name),
       quantity: contains.quantity,
       unit: contains.unit,
       optional: contains.optional,
@@ -59,7 +52,8 @@ export const RECIPE_DETAILS_QUERY = `
     r.description AS description,
     r.difficulty AS difficulty,
     r.prepMinutes AS prepMinutes,
-    coalesce(c.name, "Other") AS cuisine,
+    coalesce(r.collection, c.name, "Other") AS cuisine,
+    r.sourceUrl AS sourceUrl,
     ingredients
 `;
 

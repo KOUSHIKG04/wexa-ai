@@ -1,91 +1,55 @@
-import { ArrowRight, ChefHat,  Network, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ShieldAlert } from "lucide-react";
 import Link from "next/link";
+import localFont from "next/font/local";
+import HowItWorks from "@/components/HowItWorks";
+
+const instrumentSerif = localFont({
+  src: [
+    { path: "./fonts/instrument-serif-regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-serif-italic.ttf", weight: "400", style: "italic" },
+  ],
+  display: "swap",
+});
 
 export default function HomePage() {
   return (
-    <main className="bg-[#fbfcf8] text-slate-950">
-      <section className="bg-[#fbfcf8]">
-        <div className="mx-auto max-w-7xl px-5 pt-20 pb-16 sm:px-8 sm:py-24 lg:py-28">
-          <div>
-            <h1 className="max-w-6xl font-heading text-5xl font-bold leading-[0.98] tracking-[-0.045em] text-emerald-950 sm:text-7xl lg:text-[6.25rem]">
-              Eat freely.{" "}
-              <span className="text-emerald-600">Know every link.</span>
-            </h1>
-            <p className="mt-7 max-w-3xl text-base leading-7 text-slate-500 sm:text-lg">
-              Explore how recipes connect to ingredients, allergens, and safe
-              replacements. SafePlate turns a complex food graph into clear,
-              useful choices.
-            </p>
-
-            <Link
-              href="/recipes"
-              className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-emerald-950 px-5 text-sm font-semibold text-white transition-transform duration-150 hover:bg-emerald-800 active:scale-95"
-            >
-              Explore Recipe Network
-              <ArrowRight className="size-4" />
-            </Link>
-          </div>
+    <main id="main-content" tabIndex={-1} className="home-page">
+      <section className="site-frame home-hero">
+        <div className="hero-copy">
+          <h1 className={instrumentSerif.className}>Know what’s<br className="hero-break" /> on your <em>plate.</em></h1>
+          <p>Compare recipes against the allergens you avoid. See which ingredients match and find substitutions in the recipe network.</p>
+          <Link href="/recipes" className="action-button">
+            Explore Recipe Network <ArrowRight size={17} aria-hidden="true" />
+          </Link>
         </div>
+
+        <figure className="example-sheet">
+          <figcaption>
+            <span>Example comparison</span>
+            <span className="example-filter"><Check size={14} aria-hidden="true" /> Avoiding dairy</span>
+          </figcaption>
+          <div className="example-comparison">
+            <div className="example-recipe">
+              <span>Tomato Parmesan Pasta</span>
+              <span className="example-conflict"><ShieldAlert size={15} aria-hidden="true" /> Dairy match</span>
+            </div>
+            <div className="example-trace">
+              <span>Parmesan</span>
+              <span><ArrowDown size={13} aria-hidden="true" /> Suggested swap</span>
+              <strong>Nutritional Yeast</strong>
+            </div>
+            <div className="example-recipe">
+              <span>Black Bean Tacos</span>
+              <span className="example-clear"><Check size={15} aria-hidden="true" /> No recorded match</span>
+            </div>
+          </div>
+          <Link href="/recipes?allergen=Dairy" className="example-link">
+            Compare recipes with dairy selected <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </figure>
       </section>
 
-      <section id="how-it-works" className="bg-[#fbfcf8]">
-        <div className="mx-auto max-w-7xl px-5 pt-12 pb-20 sm:px-8">
-          <div className="max-w-xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
-              How it works
-            </p>
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight">
-              Simple choices, backed by a real graph.
-            </h2>
-          </div>
-
-          <div className="mt-9 grid gap-4 md:grid-cols-3">
-            <Feature
-              // number="01"
-              icon={ShieldCheck}
-              title="Choose allergens"
-              description="Create a temporary safety profile with the ingredients you need to avoid."
-            />
-            <Feature
-              // number="02"
-              icon={ChefHat}
-              title="Compare recipes"
-              description="See which recipes are safe as written and which contain direct graph conflicts."
-            />
-            <Feature
-              // number="03"
-              icon={Network}
-              title="Follow substitutions"
-              description="Explore one- and two-hop CAN_REPLACE paths to safer ingredients."
-            />
-          </div>
-        </div>
-      </section>
+      <HowItWorks />
     </main>
-  );
-}
-
-function Feature({
-  // number,
-  icon: Icon,
-  title,
-  description,
-}: {
-  // number: string;
-  icon: typeof Network;
-  title: string;
-  description: string;
-}) {
-  return (
-    <article className="rounded-lg border border-slate-200 bg-white  py-7 px-5 ">
-      <div className="flex items-center justify-between">
-        <h3 className="font-heading text-lg font-bold">{title}</h3>
-        <span className="grid size-7 place-items-center rounded-md bg-emerald-950 text-lime-300">
-          <Icon className="size-4" />
-        </span>
-      </div>
-
-      <p className="mt-2 text-sm leading-6 text-slate-500">{description}</p>
-    </article>
   );
 }
