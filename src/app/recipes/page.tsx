@@ -1,23 +1,21 @@
 import RecipeExplorer from "@/components/RecipeExplorer";
-import { ALLERGENS } from "@/lib/types";
+import RecipeLoadError from "@/components/RecipeLoadError";
+import { parseAllergens, parseRecipeCollection } from "@/lib/recipe-profile";
+import { getRecipeCatalog } from "@/lib/recipes";
 
-interface RecipeNetworkPageProps {
-  searchParams: Promise<{ allergen?: string | string[] }>;
-}
-
-export default async function RecipeNetworkPage({
-  searchParams,
-}: RecipeNetworkPageProps) {
-  const filters = await searchParams;
-  const requested = Array.isArray(filters.allergen)
-    ? filters.allergen
-    : filters.allergen
-      ? [filters.allergen]
-      : [];
-  const supported = new Set<string>(ALLERGENS);
-  const initialAllergens = requested.filter((allergen) =>
-    supported.has(allergen),
-  );
-
-  return <RecipeExplorer initialAllergens={initialAllergens} />;
+export default async function RecipeNetworkPage({ searchParams }: PageProps<"/recipes">) {
+  const { allergen, collection } = await searchParams;
+  const initialCollection = parseRecipeCollection(collection);
+  const initialAllergens = parseAllergens(allergen);
+  let recipes;
+  try {
+    recipes = await getRecipeCatalog();
+  } catch (error) {
+    console.error("Unable to list recipes:", error);
+    return <RecipeLoadError title="The recipe graph is unavailable" className="network-page" />;
+  }
+  return <RecipeExplorer key={JSON.stringify([initialAllergens, initialCollection])}
+    recipes={recipes}
+    initialAllergens={initialAllergens}
+    initialCollection={initialCollection} />;
 }

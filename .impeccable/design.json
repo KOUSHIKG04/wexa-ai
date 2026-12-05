@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "title": "Design System: SafePlate",
+  "extensions": {
+    "typographyMeta": {
+      "display": {
+        "displayName": "Manrope",
+        "purpose": "Homepage headline."
+      },
+      "body": {
+        "displayName": "Manrope",
+        "purpose": "Navigation, recipe comparison, and details."
+      }
+    },
+    "motion": [
+      {
+        "name": "control-feedback",
+        "value": "150ms ease",
+        "purpose": "Background changes on interactive rows and primary actions."
+      },
+      {
+        "name": "guide-reveal",
+        "value": "450ms cubic-bezier(.2, .75, .25, 1)",
+        "purpose": "Reveal the homepage guide steps as they enter view."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack-workspace",
+        "value": "45rem"
+      },
+      {
+        "name": "reflow-recipe-rows",
+        "value": "58rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "description": "Starts the main task or retries a failed request.",
+      "html": "<button class=\"ds-action\">Explore Recipe Network</button>",
+      "css": ".ds-action { min-height: 2.75rem; border: 0; border-radius: .45rem; padding: .625rem 1rem; background: var(--forest, #103a2c); color: var(--sheet, #fffef9); font: 700 .9rem var(--font-manrope, Manrope), sans-serif; } .ds-action:hover { background: var(--green, #28664a); } .ds-action:focus-visible { outline: 2px solid var(--green, #28664a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Recipe search",
+      "kind": "input",
+      "description": "Filters by recipe title, description, or cuisine.",
+      "html": "<input class=\"ds-search\" type=\"search\" aria-label=\"Search recipes\" placeholder=\"Search recipes or cuisines\">",
+      "css": ".ds-search { min-height: 2.75rem; border: 1px solid var(--rule-strong, #a9b7a7); border-radius: .45rem; background: var(--sheet, #fffef9); padding: .45rem .7rem; color: var(--ink, #153b2d); font: 1rem var(--font-manrope, Manrope), sans-serif; } .ds-search:focus-visible { outline: 2px solid var(--green, #28664a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary navigation",
+      "kind": "nav",
+      "description": "Uses a sage surface to mark the current destination.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#home\">Home</a><a href=\"#recipes\" aria-current=\"page\">Recipe Network</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 1.5rem; } .ds-nav a { display: block; padding: .75rem .625rem; border-radius: .45rem; color: var(--body-ink, #526257); text-decoration: none; font: 650 .9rem var(--font-manrope, Manrope), sans-serif; } .ds-nav a:hover, .ds-nav a[aria-current] { color: var(--ink, #153b2d); background: var(--sage, #ecf0e5); }"
+    },
+    {
+      "name": "Allergen match",
+      "kind": "chip",
+      "description": "Marks a conflict with the selected profile.",
+      "html": "<span class=\"ds-match\">Allergen match</span>",
+      "css": ".ds-match { display: inline-block; border-radius: .25rem; padding: .2rem .38rem; background: var(--match-paper, #f8eedc); color: var(--match-ink, #784813); font: 700 .75rem/1.3 var(--font-manrope, Manrope), sans-serif; }"
+    },
+    {
+      "name": "Profile option",
+      "kind": "custom",
+      "description": "Native checkbox for an allergen filter.",
+      "html": "<label class=\"ds-allergen\"><input type=\"checkbox\" checked> Dairy</label>",
+      "css": ".ds-allergen { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; color: var(--ink, #153b2d); cursor: pointer; font: 600 .925rem var(--font-manrope, Manrope), sans-serif; } .ds-allergen input { width: 1rem; height: 1rem; accent-color: var(--green, #28664a); } .ds-allergen:hover { color: var(--green, #28664a); }"
+    },
+    {
+      "name": "No recorded match",
+      "kind": "chip",
+      "description": "Indicates that the graph has no recorded match for the selected allergens.",
+      "html": "<span class=\"ds-no-match\">No recorded match</span>",
+      "css": ".ds-no-match { display: inline-block; border-radius: .25rem; padding: .2rem .38rem; background: var(--clear-paper, #e8f1e6); color: var(--clear-ink, #22593e); font: 700 .75rem/1.3 var(--font-manrope, Manrope), sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "overview": "A kitchen notebook opens with a real ingredient trail. The Recipe Network and detail screens keep allergens, ingredients, and quantities easy to compare.",
+    "keyCharacteristics": [
+      "Forest and off-white surfaces",
+      "Recipe cards with paginated results",
+      "Ingredient, allergen, and swap trail"
+    ]
+  },
+  "generatedAt": "2026-12-03T07:54:39.608Z"
+}

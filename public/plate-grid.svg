@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 980" fill="none">
+  <defs>
+    <filter id="soften" x="-16" y="-16" width="1472" height="1012" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="3.25"/>
+    </filter>
+    <linearGradient id="lines" x1="0" y1="0" x2="0" y2="980" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#28664a" stop-opacity=".24"/>
+      <stop offset=".57" stop-color="#28664a" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#28664a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#lines)" stroke-width="2" filter="url(#soften)">
+    <circle cx="921" cy="277" r="279"/>
+    <circle cx="921" cy="557" r="279"/>
+    <path d="M261 0v980M643 0v980M1199 0v980M0 160h1440M0 439h1440M0 719h1440M0 728h1440"/>
+  </g>
+</svg>

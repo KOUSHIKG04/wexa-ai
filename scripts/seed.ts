@@ -1,5 +1,9 @@
 import dotenv from "dotenv";
 import neo4j from "neo4j-driver";
+import { seedMyPlate, seedSourcedCatalog } from "./seed-myplate";
+import { indianRecipes } from "./indian-recipes";
+import { seedCatalogSubstitutions } from "./seed-substitutions";
+import expandedIndianRecipes from "./indian-recipes-expanded.json";
 
 dotenv.config({ path: ".env.local" });
 
@@ -60,6 +64,7 @@ const allergens = [
   { id: "shellfish", name: "Shellfish" },
   { id: "sesame", name: "Sesame" },
   { id: "tree-nut", name: "Tree Nut" },
+  { id: "fish", name: "Fish" },
 ] as const;
 
 const cuisines = [
@@ -287,9 +292,35 @@ function validateSeedData(): void {
   }
 }
 
+function seedIndianRecipes(recipes = [...indianRecipes, ...expandedIndianRecipes]) {
+  return seedSourcedCatalog(driver, allergens, recipes, "Indian", [
+    "https://www.indianhealthyrecipes.com/",
+    "https://www.vegrecipesofindia.com/",
+  ]);
+}
+
+async function importCatalogSubstitutions() {
+  const { records } = await seedCatalogSubstitutions(driver);
+  console.log(`Linked ${Number(records[0]?.get("links"))} recipe-specific substitution candidates.`);
+}
+
 async function seed(): Promise<void> {
-  validateSeedData();
   await driver.verifyConnectivity();
+  if (process.argv.includes("--substitutions-only")) {
+    await importCatalogSubstitutions();
+    return;
+  }
+  if (process.argv.includes("--india-only")) {
+    await seedIndianRecipes(process.argv.includes("--expansion-only") ? expandedIndianRecipes : undefined);
+    await importCatalogSubstitutions();
+    return;
+  }
+  if (process.argv.includes("--catalog-only")) {
+    await seedMyPlate(driver, allergens);
+    await importCatalogSubstitutions();
+    return;
+  }
+  validateSeedData();
 
   const shouldReset = process.argv.includes("--reset");
 
@@ -411,23 +442,9 @@ async function seed(): Promise<void> {
     { substitutions: normalizedSubstitutions },
   );
 
-  /*
-  const nodeCount =
-    allergens.length + cuisines.length + ingredients.length + recipes.length;
-  const relationshipCount =
-    ingredientAllergens.length +
-    recipes.length +
-    recipeIngredients.length +
-    substitutions.length;
-
-  console.log("SafePlate seed data loaded successfully.");
-  console.log(`Nodes represented by this seed: ${nodeCount}`);
-  console.log(`Relationships represented by this seed: ${relationshipCount}`);
-  console.log(
-    shouldReset
-      ? "The database was reset before seeding."
-      : "Existing matching data was updated without deleting the database.",
-  );*/
+  await seedMyPlate(driver, allergens);
+  await seedIndianRecipes();
+  await importCatalogSubstitutions();
 }
 
 seed()

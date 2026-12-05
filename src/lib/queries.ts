@@ -14,19 +14,11 @@ export const LIST_RECIPES_QUERY = `
     r.description AS description,
     r.difficulty AS difficulty,
     r.prepMinutes AS prepMinutes,
-    coalesce(c.name, "Other") AS cuisine,
-    recipeAllergens AS allergens,
-    any(
-      allergen IN recipeAllergens
-      WHERE allergen IN $excludedAllergens
-    ) AS hasConflict,
-    [
-      allergen IN recipeAllergens
-      WHERE allergen IN $excludedAllergens
-    ] AS matchedAllergens
+    coalesce(r.collection, c.name, "Other") AS cuisine,
+    r.region AS region,
+    recipeAllergens AS allergens
 
-  ORDER BY hasConflict DESC, r.name
-  LIMIT $limit
+  ORDER BY r.name, r.id
 `;
 
 export const RECIPE_DETAILS_QUERY = `
@@ -40,11 +32,13 @@ export const RECIPE_DETAILS_QUERY = `
     contains,
     collect(DISTINCT a.name) AS ingredientAllergens
 
+  ORDER BY coalesce(contains.position, 0), i.name
+
   WITH
     r,
     collect({
       id: i.id,
-      name: i.name,
+      name: coalesce(contains.displayName, i.name),
       quantity: contains.quantity,
       unit: contains.unit,
       optional: contains.optional,
@@ -59,29 +53,40 @@ export const RECIPE_DETAILS_QUERY = `
     r.description AS description,
     r.difficulty AS difficulty,
     r.prepMinutes AS prepMinutes,
-    coalesce(c.name, "Other") AS cuisine,
+    coalesce(r.collection, c.name, "Other") AS cuisine,
+    r.region AS region,
+    r.sourceUrl AS sourceUrl,
     ingredients
 `;
 
-export const SAFE_SUBSTITUTIONS_QUERY = `
-  MATCH (r:Recipe {id: $recipeId})-[:CONTAINS]->(unsafe:Ingredient)
+export const RECIPE_SUBSTITUTION_CANDIDATES_QUERY = `
+  MATCH (r:Recipe {id: $recipeId})-[used:CONTAINS]->(unsafe:Ingredient)
   MATCH (unsafe)-[:TRIGGERS]->(blocked:Allergen)
-
   WHERE blocked.name IN $excludedAllergens
 
   MATCH path = (replacement:Ingredient)-[:CAN_REPLACE*1..2]->(unsafe)
+  WHERE replacement <> unsafe
+    AND all(edge IN relationships(path) WHERE
+      edge.recipeId IS NULL OR (length(path) = 1 AND edge.recipeId = r.id)
+    )
 
-  WHERE NOT EXISTS {
-    MATCH (replacement)-[:TRIGGERS]->(replacementAllergen:Allergen)
-    WHERE replacementAllergen.name IN $excludedAllergens
-  }
+  OPTIONAL MATCH (replacement)-[:TRIGGERS]->(replacementAllergen:Allergen)
 
-  RETURN DISTINCT
-    unsafe.name AS unsafeIngredient,
+  WITH
+    coalesce(used.displayName, unsafe.name) AS unsafeIngredient,
     blocked.name AS allergen,
     replacement.name AS replacement,
-    length(path) AS hops
+    collect(DISTINCT replacementAllergen.name) AS replacementAllergens,
+    length(path) AS hops,
+    CASE WHEN length(path) = 1 THEN head(relationships(path)).notes END AS notes,
+    CASE WHEN length(path) = 1 THEN head(relationships(path)).sourceUrl END AS sourceUrl
+  ORDER BY hops, sourceUrl IS NULL, notes
 
-  ORDER BY hops, replacement
-  LIMIT 20
+  WITH unsafeIngredient, allergen, toLower(replacement) AS replacementKey, replacementAllergens, head(collect({
+    name: replacement, hops: hops, notes: notes, sourceUrl: sourceUrl
+  })) AS candidate
+
+  RETURN unsafeIngredient, allergen, candidate.name AS replacement, replacementAllergens,
+    candidate.hops AS hops, candidate.notes AS notes, candidate.sourceUrl AS sourceUrl
+  ORDER BY hops, unsafeIngredient, replacement, allergen
 `;

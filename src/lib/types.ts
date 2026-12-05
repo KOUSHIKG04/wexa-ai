@@ -7,16 +7,21 @@ export const ALLERGENS = [
   "Shellfish",
   "Sesame",
   "Tree Nut",
+  "Fish",
 ] as const;
 
-export interface RecipeSummary {
+export interface RecipeEntry {
   id: string;
   name: string;
   description: string;
-  difficulty: string;
-  prepMinutes: number;
+  difficulty: string | null;
+  prepMinutes: number | null;
   cuisine: string;
+  region: string | null;
   allergens: string[];
+}
+
+export interface RecipeSummary extends RecipeEntry {
   hasConflict: boolean;
   matchedAllergens: string[];
 }
@@ -34,10 +39,13 @@ export interface RecipeDetailsData {
   id: string;
   name: string;
   description: string;
-  difficulty: string;
-  prepMinutes: number;
+  difficulty: string | null;
+  prepMinutes: number | null;
   cuisine: string;
+  region: string | null;
+  sourceUrl: string | null;
   ingredients: RecipeIngredient[];
+  cookingSteps: string[];
 }
 
 export interface Substitute {
@@ -45,6 +53,8 @@ export interface Substitute {
   allergen: string;
   replacement: string;
   hops: number;
+  notes?: string;
+  sourceUrl?: string;
 }
 
 export interface RecipeDetailsResponse {
