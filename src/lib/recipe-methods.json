@@ -1,0 +1,869 @@
+{
+  "black-bean-tacos": [
+    "Warm and lightly mash the cooked black beans. Dice the tomato and slice the avocado.",
+    "Warm the corn tortillas in a dry skillet. Fill with beans, tomato, and avocado and fold to serve."
+  ],
+  "breakfast-wrap": [
+    "Beat the eggs and scramble them in the butter over medium-low heat until set. Slice the avocado.",
+    "Warm the wheat tortilla, place the eggs and avocado down the middle, then fold in the sides and roll."
+  ],
+  "creamy-spinach-pasta": [
+    "Cook the pasta according to the packet and drain, saving some of the cooking water.",
+    "Wilt chopped spinach in melted butter. Add milk and simmer gently, stirring until the sauce lightly coats a spoon.",
+    "Toss with the pasta, using a splash of cooking water if the sauce is too thick."
+  ],
+  "india-adai": [
+    "Soak the rice and dals with the dried chillies for about two hours. Drain and grind with ginger and enough water for a thick, slightly coarse batter.",
+    "Stir in chopped onion, curry leaves, coriander, salt and the remaining seasonings, including coconut if using.",
+    "Spread a ladleful on a greased hot griddle. Cook until crisp at the edges, turn and brown the second side."
+  ],
+  "india-akkha-masoor": [
+    "Simmer rinsed whole masoor until tender. Toast sesame and coconut and grind into a coarse powder.",
+    "Fry onion, ginger-garlic paste and tomato in peanut oil with the ground spices until thick.",
+    "Add the cooked lentils, sesame-coconut powder and a little water. Simmer and finish with coriander."
+  ],
+  "india-akki-rotti": [
+    "Mix rice flour with the chopped vegetables, herbs, cumin, coconut and salt. Add water gradually until the dough can be patted flat.",
+    "Flatten portions on a lightly oiled cool pan and cook over medium heat until the base browns. Turn and cook the other side."
+  ],
+  "india-aloo-chole": [
+    "Boil the potatoes until fork-tender and cut them into chunks. Fry cumin seeds in sunflower oil, then soften the onion and ginger.",
+    "Cook the tomatoes with coriander powder and salt until thick. Add the cooked chickpeas and potatoes, simmer and finish with amchur."
+  ],
+  "india-aloo-gobi": [
+    "Cut the potatoes and cauliflower into bite-sized pieces and sauté until lightly browned.",
+    "Temper cumin and cook the onion, ginger, garlic, chilli, tomato and ground spices until the tomato is soft.",
+    "Add the vegetables and cook covered until tender. Finish with lemon juice, coriander and the listed dry seasonings."
+  ],
+  "india-aloo-palak": [
+    "Temper cumin, garlic, asafoetida and chillies in oil. Soften the onion, then add diced potatoes, turmeric, chilli powder and salt and cook covered until tender.",
+    "Stir in chopped spinach and cook off the moisture. Add lemon, garam masala and the listed finishing seasonings."
+  ],
+  "india-andhra-pesarattu-whole-moong-dosa": [
+    "Soak whole moong and the rice until softened, then drain and grind with ginger, chilli, cumin and salt.",
+    "Spread the batter thinly on a hot oiled tawa. Sprinkle with the listed onion, chilli and cumin and cook until crisp, turning briefly if desired."
+  ],
+  "india-andhra-sambar-recipe-how-to-make-south-indian-sambar": [
+    "Cook toor dal until soft and mash. Roast and finely grind the listed spice blend and extract the tamarind pulp in water.",
+    "Simmer onion, tomato, carrot and drumsticks with salt and turmeric, adding okra toward the end. Stir in dal, tamarind, ground spices and optional jaggery.",
+    "Simmer until combined, then add the ghee tempering and finish with coriander."
+  ],
+  "india-avial": [
+    "Slice the vegetables into similar-length sticks. Start the firmest pieces in water and add the softer vegetables later, cooking until just tender.",
+    "Grind coconut, green chilli and cumin with a little water and stir it through. Lower the heat, fold in whisked curd and finish with curry leaves and coconut oil."
+  ],
+  "india-baingan-bharta": [
+    "Roast the whole eggplants with the listed garlic and chillies until the skin is charred and the flesh collapses. Cool, peel and mash.",
+    "Sauté onion, ginger and garlic in oil. Cook down tomato and spices, then stir in the mashed eggplant and finish with coriander."
+  ],
+  "india-bajra-roti": [
+    "Mix pearl millet flour and salt with warm water to make a soft dough. Pat rounds with damp hands, dusting with bajra flour as needed.",
+    "Cook on a hot tawa, turning until browned on both sides. Brush with the listed oil if desired."
+  ],
+  "india-beans-poriyal": [
+    "Cut the beans finely. Temper mustard, both dals, dried chilli, curry leaves and asafoetida in oil.",
+    "Add the beans, turmeric and salt and cook covered with a splash of water until just tender. Toss in coconut and chilli powder."
+  ],
+  "india-beetroot-rice": [
+    "Rinse the basmati. Bloom the whole spices in oil, soften onion and chilli, then fry ginger-garlic paste briefly.",
+    "Add diced beetroot, potato, peas, herbs and turmeric. Stir in rice, water and salt, cover, and cook until the grains are tender."
+  ],
+  "india-beetroot-salad": [
+    "Cook the rinsed moong dal until just tender, then drain and cool. Grate the beetroot and any optional vegetables.",
+    "Toss the vegetables and dal with coconut, chilli, coriander, salt and lemon juice just before serving."
+  ],
+  "india-besan-chilla": [
+    "Whisk besan, water, spices and salt into a smooth pourable batter. Stir in chopped onion, tomato, coriander, chilli and ginger.",
+    "Spread a ladleful on a lightly oiled tawa. Cook until the top sets, flip, and brown the second side."
+  ],
+  "india-bhindi-masala": [
+    "Dry the okra thoroughly before cutting, then sauté in oil until it is tender and loses its stickiness.",
+    "Separately fry cumin, onion, chilli, ginger-garlic and tomatoes with the ground spices. Fold in the okra, cook briefly and finish with kasuri methi and coriander."
+  ],
+  "india-bisi-bele-bath": [
+    "Dry-roast and grind the listed spice and coconut blend. Cook rice and toor dal until soft and cook the vegetables separately until tender.",
+    "Combine the rice, dal and vegetables with tamarind, jaggery, salt and ground masala. Simmer to a spoonable consistency.",
+    "Fry mustard, curry leaves, cashews, dried chilli and asafoetida in ghee and stir through."
+  ],
+  "india-cabbage-kootu-recipe": [
+    "Cook the dal and chopped cabbage with turmeric until tender. Grind coconut, red chillies, cumin and toasted chana dal into a paste.",
+    "Stir in the paste, tamarind and salt and simmer. Finish with mustard, curry leaves and asafoetida fried in ghee."
+  ],
+  "india-cabbage-poriyal": [
+    "Soften rinsed moong dal in water and drain. Temper mustard, cumin, ginger, chilli and curry leaves in oil.",
+    "Add cabbage, dal, turmeric and salt. Cover until cabbage is just tender, then toss with grated coconut."
+  ],
+  "india-cabbage-thoran": [
+    "Pulse coconut, shallots, chilli and turmeric to a coarse mixture.",
+    "Sizzle mustard seeds and curry leaves in coconut oil, add shredded cabbage and cook covered until crisp-tender.",
+    "Stir in the coconut mixture and salt and cook uncovered until excess moisture evaporates."
+  ],
+  "india-carrot-chutney": [
+    "Toast chana dal, urad dal, red chillies and cumin in oil. Sauté carrots, green chillies, curry leaves, ginger and garlic until tender.",
+    "Grind with salt, turmeric and lemon juice. Top with the listed mustard, cumin, curry leaf and garlic tempering."
+  ],
+  "india-carrot-poriyal": [
+    "Fry mustard, both dals, dried chilli, curry leaves, ginger and asafoetida in oil.",
+    "Add the chopped carrot, green chilli, turmeric and salt. Cook covered with a splash of water until tender, then fold in coconut."
+  ],
+  "india-chana-chaat": [
+    "Soak chickpeas overnight in the fridge and boil in fresh water until tender. Drain and cool. Boil and dice the optional potato.",
+    "Toss chickpeas with chopped vegetables, herbs, spices and the chutneys. Add curd or sev if using just before serving."
+  ],
+  "india-chana-masala": [
+    "Fry cumin seeds in sunflower oil, then soften the onion, ginger and garlic. Add chopped tomatoes, the ground spices and salt and cook until the mixture thickens.",
+    "Add cooked chickpeas and a splash of water. Simmer until the sauce coats the chickpeas, then finish with amchur."
+  ],
+  "india-chana-saag": [
+    "Cook the soaked chickpeas until soft. Wilt spinach and blend with coriander and a splash of water.",
+    "Cook onion, ginger, garlic, chilli and tomato in oil with the spices. Add chickpeas and greens and simmer until thick.",
+    "Fry dried chillies, garlic and asafoetida in ghee and spoon the tempering over the saag."
+  ],
+  "india-chicken-chettinad": [
+    "Marinate the chicken in yogurt, turmeric and salt in the fridge. Toast the coconut, coriander, fennel, peppercorns and dried chillies and grind to a paste with a little water.",
+    "Soften onion, curry leaves, ginger and garlic in sesame oil. Cook down the tomato, then fry the ground paste until fragrant.",
+    "Add the chicken and simmer in the masala, adding water as needed, until the thickest pieces reach 74°C (165°F)."
+  ],
+  "india-chitranna": [
+    "Spread the cooked rice out to cool and separate the grains.",
+    "Toast peanuts in coconut oil, then sizzle mustard seeds, both dals, curry leaves and green chilli. Stir in turmeric and salt.",
+    "Fold the tempering through the rice and add lemon juice off the heat."
+  ],
+  "india-cholar-dal": [
+    "Rinse the chana dal and simmer until tender but still holding its shape.",
+    "Fry the coconut pieces and bloom the listed whole spices in ghee. Stir the tempering into the dal with the listed seasonings and simmer until thickened."
+  ],
+  "india-coconut-chutney": [
+    "Toast the chana dal and urad dal until golden. Blend with coconut, green chilli, cumin, ginger and garlic, adding water to loosen.",
+    "Sizzle the curry leaves and any reserved dal in oil and stir through the chutney."
+  ],
+  "india-coconut-rice": [
+    "Cook the rice in water and spread it to release steam. Brown the cashews and temper mustard, cumin, both dals, chillies, ginger, curry leaves and asafoetida in oil.",
+    "Stir in coconut and salt, then gently fold in the cooked rice and warm through."
+  ],
+  "india-corn-chaat": [
+    "Steam or boil the corn until tender and drain well. Mix with chopped onion, tomato, chilli and coriander.",
+    "Add lemon juice, chaat masala, cumin, chilli powder and salt. Scatter sev over the top if using."
+  ],
+  "india-cucumber-raita": [
+    "Whisk yogurt with salt, roasted cumin and black pepper. Chop or grate the cucumber and drain off excess liquid.",
+    "Stir cucumber and herbs into the yogurt. Add chilli and chaat masala if using and serve cold."
+  ],
+  "india-dal-khichdi-recipe": [
+    "Rinse the rice and moong dal. Temper cumin, bay leaf, ginger, chilli and asafoetida in ghee, then soften the onion and tomato.",
+    "Add rice, dal, vegetables, turmeric, salt and water. Simmer covered until everything is soft and spoonable."
+  ],
+  "india-dal-palak-recipe": [
+    "Simmer the dal with tomato in water until soft, then mash lightly. Temper cumin, dried chilli, ginger, green chillies and asafoetida in ghee.",
+    "Cook chopped palak in the tempering, then add dal, turmeric and salt. Simmer briefly and finish with kasuri methi and lemon."
+  ],
+  "india-dalia-khichdi-recipe-dalia-recipe-baby": [
+    "Rinse the broken wheat and moong dal. Sizzle cumin, ginger, chilli and asafoetida in ghee, then stir in tomato, vegetables and turmeric.",
+    "Add wheat, dal and water and cook covered until soft. Mash or loosen with water to the desired consistency."
+  ],
+  "india-dibba-rotti": [
+    "Soak the urad dal and rice rava separately. Grind drained urad until fluffy and mix with the drained rice rava, cumin and salt.",
+    "Spread thickly into an oiled heavy pan. Cook covered over low heat until the base is crisp and the center is set, then turn and brown the other side."
+  ],
+  "india-dosakaya-pappu-recipe-dosakaya-tomato-pappu": [
+    "Cook the dal with chopped dosakaya, onion, tomato, green chillies and water until soft. Mash with salt.",
+    "Temper garlic, mustard, cumin, chillies, turmeric, curry leaves and asafoetida in ghee. Stir into the dal and simmer briefly."
+  ],
+  "india-gatte-ki-sabzi": [
+    "Knead the besan, spices and listed wet ingredients into a firm dough. Roll it into logs and boil them until cooked through, then slice.",
+    "Whisk the yogurt gravy ingredients together and cook gently with the tempering, stirring so the yogurt stays smooth.",
+    "Add the sliced gatte and simmer until the sauce coats them."
+  ],
+  "india-gongura-pappu-recipe-andhra-pappu-recipe": [
+    "Cook the toor dal in water until soft. Simmer gongura, onion, green chilli and turmeric until tender, then mash into the dal and season.",
+    "Fry the listed seeds, chillies, garlic, curry leaves and asafoetida in ghee. Stir the tempering into the dal."
+  ],
+  "india-green-gram-curry-mung-bean-curry": [
+    "Soak the green gram, drain and simmer in fresh water until tender.",
+    "Temper cumin, mustard and curry leaves in oil. Sauté onion, chilli, ginger and garlic, then cook down tomatoes with the ground spices.",
+    "Add the cooked gram and enough water for a gravy, simmer and finish with coriander."
+  ],
+  "india-gujarati-dal": [
+    "Cook the toor dal with turmeric until soft and whisk it smooth. Add the peanuts, tomato, kokum, jaggery and salt, then simmer until the peanuts soften.",
+    "Fry cumin, mustard and curry leaves in ghee and stir the tempering into the dal."
+  ],
+  "india-gujarati-kadhi": [
+    "Whisk the yogurt, besan, water and seasonings until no lumps remain. Bring slowly to a simmer, stirring frequently, until the besan is cooked.",
+    "Bloom the listed whole spices and aromatics in the tempering fat and pour over the kadhi. Simmer briefly and serve warm."
+  ],
+  "india-gumadikaya-pappu-dal-pumpkin": [
+    "Cook the dal until tender. Sizzle cumin, curry leaves, ginger and chilli in ghee, then add pumpkin, tomatoes and ground spices.",
+    "Simmer until the pumpkin is tender, then mash lightly with the dal. Finish with the listed herbs, lemon and optional jaggery."
+  ],
+  "india-handvo": [
+    "Soak rice and dals, then drain and grind with curd into a coarse batter. Let ferment, then fold in grated vegetables, the listed seasonings and herbs.",
+    "Stir in baking soda and lemon just before cooking. Heat oil with mustard, cumin and sesame, pour in the batter and cook covered over low heat until set and browned. Turn carefully and brown the other side."
+  ],
+  "india-jeera-aloo": [
+    "Boil potatoes until tender, then drain, cool slightly and cube them.",
+    "Sizzle cumin, ginger, chilli and asafoetida in oil. Add the powdered spices and potatoes and toss until coated, using a little water if needed. Finish with coriander and amchur."
+  ],
+  "india-jowar-roti": [
+    "Mix jowar flour and salt with hot water, adding it gradually to make a soft dough. Knead when cool enough to handle and pat into rounds.",
+    "Cook the rounds on a hot tawa, turning until both sides develop brown spots and are cooked through."
+  ],
+  "india-kadala-curry": [
+    "Soak black chickpeas and cook in fresh water until tender. Toast coconut and whole spices, then grind with water.",
+    "Fry onion, tomato, ginger, garlic and chilli with the ground spices. Add the chickpeas and coconut paste and simmer.",
+    "Finish with mustard seeds, dried chilli, shallots and curry leaves fried in coconut oil."
+  ],
+  "india-kaju-curry": [
+    "Toast the cashews in some of the butter and set them aside. Sizzle the cumin in the remaining butter and cook ginger and tomatoes until soft, then blend to a smooth sauce.",
+    "Return the sauce to the pan and simmer with chilli powder, salt and kasuri methi. Stir in cream and the toasted cashews and warm gently."
+  ],
+  "india-kala-chana-sundal": [
+    "Drain the cooked kala chana. Sizzle mustard seeds in coconut oil, then add urad dal, dried red chillies and curry leaves.",
+    "Toss in the cooked chickpeas and salt. Fold in the coconut and warm through."
+  ],
+  "india-kanda-batata-poha": [
+    "Rinse thick poha briefly in a colander, then drain until the flakes soften without becoming mushy.",
+    "Fry the peanuts in sunflower oil and set aside. Temper mustard, curry leaves and chilli, then cook onion and diced potato until the potato is tender.",
+    "Fold in turmeric, salt and poha. Steam covered briefly, then finish with lime juice and peanuts."
+  ],
+  "india-keerai-kootu": [
+    "Cook moong dal until soft. Sauté the listed aromatics and ground spices, add spinach and cook until wilted.",
+    "Grind coconut with water and stir it into the greens and dal. Add the ghee tempering and simmer until creamy."
+  ],
+  "india-kosambari": [
+    "Cook rinsed moong dal until just tender but still intact, then drain and cool. Toss with cucumber, coconut, chilli, coriander, lemon and salt.",
+    "Sizzle mustard seeds, asafoetida and curry leaves in oil, then pour the tempering over the salad."
+  ],
+  "india-mamidikaya-pappu-mango-dal": [
+    "Cook the dal with water, green chillies and diced raw mango until soft, then mash and season.",
+    "Fry garlic, ginger, mustard, cumin, dried chilli, curry leaves, asafoetida and turmeric in ghee. Stir into the dal and simmer briefly."
+  ],
+  "india-masoor-dal-recipe": [
+    "Cook masoor and moong dal in water with green chilli and the listed aromatics until soft.",
+    "Temper dried chilli, garlic, mustard, cumin and asafoetida in ghee. Stir it into the dal with the ground spices, then finish with kasuri methi, coriander and lemon."
+  ],
+  "india-matar-mushroom": [
+    "Fry cumin, onion, chilli and ginger-garlic paste in oil. Add tomatoes, salt and ground spices and cook until thick.",
+    "Stir in peas and sliced mushrooms, cover and simmer until tender. Finish with coriander."
+  ],
+  "india-menthi-kura-pappu-methi-dal": [
+    "Cook the rinsed dals with methi, tomato, chilli and turmeric until soft, then mash and season.",
+    "Temper cumin, mustard, curry leaves, garlic, dried chilli and asafoetida in ghee. Add to the dal with the remaining spices and finish with lemon."
+  ],
+  "india-methi-matar-malai": [
+    "Soften onion, ginger, garlic and green chilli with the whole spices. Grind with cashews and water into a smooth gravy.",
+    "Sauté methi and peas in butter, add the gravy and ground seasonings, and simmer until the peas are tender. Stir in cream just before serving."
+  ],
+  "india-methi-paratha": [
+    "Knead wheat flour, chopped methi, garlic, spices, salt and the listed yogurt or water into a soft dough. Rest briefly and roll into rounds.",
+    "Cook each round on a hot tawa, brushing with the listed fat and turning until both sides are spotted and cooked."
+  ],
+  "india-methi-rice": [
+    "Cook the rice and let it steam dry. Sizzle cumin, garlic and chilli in oil, then cook the peas and chopped methi until tender.",
+    "Add ground spices and salt, fold in the rice, and finish with lemon juice."
+  ],
+  "india-methi-thepla": [
+    "Mix wheat, bajra and besan flours with methi, ginger, chilli, spices, curd and oil. Knead into a soft dough and roll thin rounds.",
+    "Cook on a hot tawa with a little oil, turning until thepla are evenly spotted on both sides."
+  ],
+  "india-millet-khichdi": [
+    "Rinse millet and moong dal. Temper cumin and ginger in ghee, then add the tomato, vegetables, methi and ground spices.",
+    "Add the millet, dal, water and salt. Cook covered until the grains and dal are soft, adding water if needed."
+  ],
+  "india-missi-roti": [
+    "Mix wheat flour and besan with ajwain, onion, chillies, asafoetida, salt and oil. Add water gradually, knead and roll into rounds.",
+    "Cook on a hot tawa, turning until both sides are browned, and brush lightly with the listed oil."
+  ],
+  "india-mixed-dal-dosa": [
+    "Soak the rinsed dals and whole green gram until softened. Drain and grind with ginger, cumin, chilli and water to a pourable batter, then salt it.",
+    "Spread thinly on a lightly oiled hot tawa. Cook until crisp, then flip briefly to finish the other side."
+  ],
+  "india-moong-dal-chilla": [
+    "Soak and drain the moong dal, then grind with ginger, chilli, cumin, turmeric, salt and enough water for a pourable batter.",
+    "Stir in carrot and coriander if using. Spread each chilla on a hot tawa with ghee and brown both sides."
+  ],
+  "india-moong-dal-recipe": [
+    "Cook moong dal in water with the cooked onion-tomato masala, ginger, chilli and ground spices until soft.",
+    "Fry garlic, dried chilli, mustard, cumin, curry leaves and asafoetida in ghee. Pour over the dal and finish with kasuri methi and amchur."
+  ],
+  "india-mushroom-pepper-fry": [
+    "Crush pepper, fennel and cumin. Fry onion, garlic, chillies and curry leaves in oil, then add mushrooms and capsicum.",
+    "Cook over lively heat until the mushrooms release and lose their water. Add tomato if using and finish with the crushed spices, turmeric and salt."
+  ],
+  "india-oats-chilla": [
+    "Grind oats to a flour and whisk with besan, salt, spices and water. Add chopped vegetables, ginger, chillies and coriander.",
+    "Spread on a lightly oiled hot tawa. Cook until set, flip and brown the second side."
+  ],
+  "india-oats-khichdi-recipe-indian-oats-recipes": [
+    "Rinse the moong dal. Temper bay, cumin, ginger, chilli and asafoetida in ghee, then soften the tomato and vegetables.",
+    "Add dal, oats, spices and water. Simmer until both dal and oats are soft, stirring and adding water as needed."
+  ],
+  "india-oats-upma": [
+    "Dry-toast the oats. Fry peanuts, mustard, cumin and the dals in oil, then add curry leaves, ginger, green chilli and onion.",
+    "Cook the vegetables with turmeric and water until nearly tender, then stir in the oats and cook until the water is absorbed. Finish with lemon, coriander and coconut."
+  ],
+  "india-olan": [
+    "Soak cowpeas and cook until tender. Simmer ash gourd separately with green chillies and curry leaves until just tender.",
+    "Combine the drained beans and gourd. Stir in coconut milk and salt, warm gently, then finish with coconut oil."
+  ],
+  "india-onion-raita": [
+    "Whisk the curd smooth with salt. Finely slice or chop the onion and mince chillies and coriander.",
+    "Fold everything into the curd and serve chilled."
+  ],
+  "india-palak-paratha": [
+    "Blend spinach with ginger and green chilli. Knead into the flour with salt, garam masala and just enough water to form dough.",
+    "Roll out portions and cook on a hot tawa, turning and brushing with the listed oil or ghee until spotted."
+  ],
+  "india-palak-rice": [
+    "Rinse the rice. Sizzle cumin and bay leaf in oil, then soften onion, garlic and chilli. Add the potato, spinach and ground spices.",
+    "Stir in rice, water and salt and cook covered until tender. Finish with mint and lemon."
+  ],
+  "india-palakura-pesarapappu-spinach-moong-dal-curry": [
+    "Cook the moong dal with spinach, garlic, chilli and turmeric until tender, then mash lightly with tamarind and salt.",
+    "Sizzle mustard, cumin, chillies, garlic, curry leaves and asafoetida in oil and stir the tempering into the dal."
+  ],
+  "india-pappu-beerakaya-recipe-how-to-make-andhra-restaurant-style-dal": [
+    "Cook toor and moong dal with ridge gourd, onion, tomato, chilli and ginger-garlic paste until soft. Stir in tamarind and salt and mash lightly.",
+    "Fry the curry leaves, garlic, mustard, cumin and dried chilli in oil. Add the remaining spices and pour the tempering into the dal."
+  ],
+  "india-paruppu-rasam": [
+    "Cook the dal until soft and mash it into its cooking liquid. Simmer with the listed tamarind, tomato and seasonings until aromatic.",
+    "Temper the listed seeds, chillies and curry leaves in the cooking fat and pour them over the rasam just before serving."
+  ],
+  "india-pepper-rasam": [
+    "Soak tamarind in warm water and strain. Crush peppercorns, cumin and garlic, and cook with tomatoes, turmeric, chilli powder, salt and tamarind water.",
+    "Simmer just until aromatic, then finish with mustard, curry leaves, asafoetida and dried chilli fried in sesame oil. Top with coriander."
+  ],
+  "india-pongal-recipe-venn-pongal": [
+    "Toast moong dal lightly, then rinse it with the rice. Cook both in water with salt until soft enough to mash.",
+    "Fry cashews, cumin, crushed pepper, ginger, curry leaves, asafoetida and chilli in ghee. Stir into the hot pongal and adjust consistency with hot water."
+  ],
+  "india-pudina-rice": [
+    "Blend mint, coriander, chillies, ginger, garlic and coconut into a paste. Bloom the whole spices in oil and fry the paste briefly.",
+    "Add rinsed rice, vegetables, water and salt and cook covered until tender. Fluff with a fork and add lemon juice."
+  ],
+  "india-pumpkin-erissery": [
+    "Cook the black-eyed peas until tender. Simmer pumpkin with turmeric, chilli powder and salt until soft.",
+    "Blend coconut, cumin and green chilli and simmer with the beans and pumpkin. Finish with mustard, curry leaves, dried chillies and browned coconut in coconut oil."
+  ],
+  "india-ragi-dosa": [
+    "Soak rice and fenugreek, urad dal, and poha separately as needed. Grind them with water, mix with ragi flour and ferment until bubbly.",
+    "Mix in salt and adjust with water to a spreadable batter. Cook a thin layer on a lightly oiled tawa until crisp, then flip briefly."
+  ],
+  "india-ragi-idli": [
+    "Soak the rice, urad dal, fenugreek and poha and grind with water into a thick batter. Beat in ragi flour and ferment until airy.",
+    "Stir in salt, spoon into idli molds and steam until a skewer comes out clean. Rest briefly before unmolding."
+  ],
+  "india-ragi-roti": [
+    "Mix ragi and wheat flour with salt and hot water to make a pliable dough. Knead once cool enough to handle and roll the portions flat.",
+    "Cook on a hot tawa, turning until cooked through, then brush with ghee if using."
+  ],
+  "india-rajma-madra": [
+    "Soak dried rajma overnight in the fridge. Drain, boil vigorously in fresh water for at least 30 minutes, then simmer until tender.",
+    "Bloom whole spices and cumin in ghee. Lower the heat, stir in the whisked curd and ground spices and cook gently, stirring often.",
+    "Add the cooked beans and simmer until the yogurt gravy thickens."
+  ],
+  "india-rajma-recipe-rajma-masala-recipe": [
+    "Soak dried rajma overnight in the fridge. Drain, boil vigorously in fresh water for at least 30 minutes, then simmer until tender.",
+    "Temper bay and cumin in ghee, soften chopped onion, then add chilli, ginger-garlic and tomatoes with the ground spices. Cook until thick.",
+    "Simmer the beans with the masala and some cooking liquid. Finish with kasuri methi, ginger, coriander and optional cream."
+  ],
+  "india-ridge-gourd": [
+    "Toast and grind the listed dals, dried coconut, seeds, garlic and chilli for the spice powder.",
+    "Temper mustard, cumin, curry leaves, garlic and asafoetida in oil. Sauté onion, chilli and tomato, then add ridge gourd and cook until soft.",
+    "Stir in the spice powder and cook uncovered until excess liquid evaporates."
+  ],
+  "india-sabudana-khichdi": [
+    "Rinse and soak the sabudana until a pearl crushes easily between your fingers, then drain thoroughly. Toss with the crushed peanuts and salt.",
+    "Temper the listed spices and cook the diced potatoes until tender. Add the sabudana and stir until the pearls turn translucent."
+  ],
+  "india-sambar-rice": [
+    "Cook rice and toor dal until soft. Soak tamarind in hot water and strain the pulp.",
+    "Sauté onion, curry leaves and tomato in sesame oil, then simmer the vegetables with tamarind, turmeric, chilli and sambar powder.",
+    "Mix with the soft rice and dal. Finish with the listed mustard, chilli and curry leaf tempering."
+  ],
+  "india-soft-idli-recipe-using-idli-rava": [
+    "Soak the urad dal and rice base separately and soften the poha. Grind urad until fluffy and grind or mix in the rice base and poha, depending on their texture.",
+    "Combine into a thick batter with salt and ferment until risen. Spoon into idli molds and steam until set."
+  ],
+  "india-sorakkai-kootu-bottle-gourd-kootu": [
+    "Cook moong dal and chopped bottle gourd until tender. Grind coconut, dried chillies, cumin and toasted chana dal with a little water.",
+    "Simmer the paste and tamarind with the dal and gourd. Add a ghee tempering of mustard, dried chilli, curry leaves and asafoetida."
+  ],
+  "india-sweet-lassi": [
+    "Whisk or blend the chilled yogurt with the listed sugar and liquid until completely smooth.",
+    "Pour into glasses and serve cold, with the listed garnish if using."
+  ],
+  "india-thalipeeth": [
+    "Combine the flours with spices, sesame, chopped onion, ginger, chilli, coriander and salt. Add water gradually to make a soft dough.",
+    "Pat each portion flat on a damp sheet, then transfer to an oiled tawa. Cook covered until the base is brown, flip, and cook through."
+  ],
+  "india-tomato-chutney": [
+    "Fry dried chilli, chana dal, urad dal and cumin until fragrant. Add tomatoes, garlic, turmeric and salt and cook down until soft.",
+    "Cool slightly and grind to a chutney. Pour over a hot tempering of mustard, urad dal, cumin, curry leaves, dried chilli and asafoetida."
+  ],
+  "india-tomato-pappu": [
+    "Simmer the rinsed dal, tomatoes, green chilli and turmeric until the dal breaks down. Mash and adjust the thickness with water.",
+    "Sizzle the listed tempering spices and aromatics in the cooking fat. Add to the dal, season and simmer briefly."
+  ],
+  "india-tomato-rasam": [
+    "Simmer tomatoes in water with turmeric, salt, tamarind and optional jaggery. Crush the listed pepper, cumin, fenugreek and dried chilli and stir into the broth.",
+    "Temper mustard, cumin, garlic, curry leaves, dried chilli and asafoetida in oil. Add to the rasam and finish with coriander."
+  ],
+  "india-ulavacharu": [
+    "Soak and boil horse gram until tender. Save the cooking liquid and blend a little of the cooked gram to thicken it.",
+    "Fry the listed seeds, chillies, garlic, curry leaves and onion. Add the horse gram broth, tamarind extract and ground spices and simmer until concentrated."
+  ],
+  "india-undhiyu": [
+    "Mix chopped methi with the listed besan, sesame and seasonings. Shape small muthia and cook them in oil until firm and browned.",
+    "Make the coconut-herb masala and tuck it into slit brinjals and potatoes. Temper carom, cumin and asafoetida and layer in the vegetables and remaining masala.",
+    "Cook covered with a splash of water until the firmer vegetables are tender. Add the muthia near the end to absorb the masala."
+  ],
+  "india-urad-dal-black-dal": [
+    "Soak the whole urad and chana dal, then drain and cook in fresh water until soft.",
+    "Bloom the whole spices in oil, sauté onion, chilli, ginger and garlic, then cook the tomatoes with the ground spices.",
+    "Simmer the cooked dal in the masala until creamy and finish with coriander and kasuri methi."
+  ],
+  "india-vangi-bharit": [
+    "Roast the eggplant until its skin chars and flesh is soft. Peel and mash it.",
+    "Sauté onion, garlic and tomato in oil, then stir in the mashed eggplant and salt. Cook off excess moisture and finish with coriander."
+  ],
+  "india-vegetable-pulao": [
+    "Rinse and drain the rice. Fry cashews and the whole spices in ghee, then add onion, chilli and ginger-garlic paste.",
+    "Stir in the vegetables, mint, rice, coconut milk and salt. Add enough water to cook the rice, cover, and cook gently until tender."
+  ],
+  "india-vegetable-stew": [
+    "Soften onion, garlic, ginger, chillies, curry leaves and whole spices in coconut oil.",
+    "Add the vegetables and thin coconut milk, cover, and simmer until tender. Stir in the thick coconut milk and season without bringing it to a hard boil."
+  ],
+  "myplate-3-can-chili": [
+    "Put the undrained beans and crushed tomatoes in a pot with the drained corn. Stir in the chilli powder.",
+    "Bring to a simmer, stir occasionally and cook until the chili is hot and slightly thickened."
+  ],
+  "myplate-5-day-salad": [
+    "Wash, dry and chop the spinach and lettuce. Cut the remaining vegetables into bite-sized pieces.",
+    "Combine the vegetables or portion them into covered containers. Keep refrigerated and serve chilled while crisp."
+  ],
+  "myplate-anytime-pizza": [
+    "Split the bread, spread with pizza sauce and top with cheese, chopped pepper, mushrooms and any listed extras.",
+    "Bake at 200°C (400°F) until the edges are crisp and the cheese is melted. Add Italian seasoning if desired."
+  ],
+  "myplate-baked-beans": [
+    "Soak the dried beans overnight in the fridge and drain. Boil in fresh water until completely tender. If using dried kidney beans, boil vigorously for at least 30 minutes before lowering the heat.",
+    "Mix cooked beans with apple juice, molasses, ketchup, vinegar, mustard and salt. Bake covered at 160°C (325°F) until the sauce thickens and the beans are heated through."
+  ],
+  "myplate-baked-chicken": [
+    "Season the chicken on both sides with garlic powder, pepper and optional salt and arrange in a baking dish.",
+    "Bake at 190°C (375°F) until the thickest part of each piece reaches 74°C (165°F). Rest briefly before cutting."
+  ],
+  "myplate-baked-fish": [
+    "Arrange sliced onion and fish in a sprayed baking dish. Brush with the oil and sprinkle with salt, pepper and optional lemon pepper.",
+    "Bake at 190°C (375°F) until the fish flakes readily and reaches 63°C (145°F)."
+  ],
+  "myplate-baked-tofu": [
+    "Drain and press the tofu, then cut into cubes or slabs. Mix soy sauce, garlic, ginger and oil and toss with the tofu.",
+    "Arrange on a baking tray and cook at 200°C (400°F), turning once, until lightly browned."
+  ],
+  "myplate-barley-jambalaya": [
+    "Cook the barley in water with bay leaves. Remove the bay leaves once the barley is tender.",
+    "Sauté onion, celery, pepper and garlic in oil. Add ground turkey and cook to 74°C (165°F).",
+    "Stir in tomatoes, cooked barley and seasonings and simmer until the mixture comes together."
+  ],
+  "myplate-barley-pilaf": [
+    "Sauté onion, celery, bell pepper and mushrooms in oil until softened.",
+    "Stir in barley, bouillon and water. Cover and cook until the barley is tender and the liquid is absorbed."
+  ],
+  "myplate-basic-muffins": [
+    "Whisk oil, sugar, egg and applesauce. Combine the flours, cinnamon, baking soda and salt separately.",
+    "Fold wet and dry ingredients together. Add mix-ins and the optional milk if using them. Portion into a muffin pan.",
+    "Bake at 180°C (350°F) until the tops spring back and a toothpick comes out clean."
+  ],
+  "myplate-bean-dip": [
+    "Drain and rinse the canned kidney beans. Mash or blend with vinegar, chilli powder and cumin.",
+    "Fold in finely chopped onion and shredded cheese. Warm until the cheese softens, or serve chilled."
+  ],
+  "myplate-bean-enchiladas": [
+    "Drain the beans and lightly mash with chilli powder and some of the cheese. Warm the tortillas so they bend without tearing.",
+    "Fill and roll the tortillas, place seam-side down in a baking dish, and top with the remaining cheese and optional salsa. Bake at 180°C (350°F) until hot through and the center reaches 74°C (165°F)."
+  ],
+  "myplate-beef-pot-roast": [
+    "Dissolve the bouillon in hot water. Add orange juice, allspice, pepper and chopped onion to the cooking liquid.",
+    "Put the roast and liquid in a covered heavy pot and braise gently until the meat pulls apart with a fork. Slice or shred and spoon over the cooking juices."
+  ],
+  "myplate-black-bean-burrito": [
+    "Sauté the onion and tomato in oil, then stir in mashed black beans and warm through.",
+    "Spoon into warmed tortillas. Add salsa, yogurt and cilantro and fold closed."
+  ],
+  "myplate-black-beans": [
+    "Soften chopped onion and garlic in oil. Stir in cumin and oregano until fragrant.",
+    "Add the canned black beans, simmer until the liquid thickens slightly, and season with salt if needed."
+  ],
+  "myplate-blueberry-muffins": [
+    "Whisk oil, sugar, eggs, milk and vanilla. Stir flour, baking powder and salt together separately.",
+    "Gently combine the mixtures, fold in blueberries and fill muffin cups. Bake at 190°C (375°F) until golden and a toothpick comes out clean."
+  ],
+  "myplate-broccoli-alfredo": [
+    "Heat most of the milk with basil, garlic powder and Parmesan, stirring until smooth. Mix the remaining cold milk with cornstarch.",
+    "Stir the slurry into the sauce and simmer until thick. Fold in the cooked broccoli and pasta and season with optional pepper."
+  ],
+  "myplate-broccoli-omelet": [
+    "Sauté broccoli, red pepper and mushrooms in a sprayed skillet until tender. Whisk eggs, egg whites, milk, cheeses and seasonings.",
+    "Pour the egg mixture over the vegetables and cook gently, finishing under the broiler if needed, until the center is set and reaches 71°C (160°F)."
+  ],
+  "myplate-broccoli-salad": [
+    "Combine chopped broccoli, raisins and red onion, adding cooked crumbled bacon if using.",
+    "Whisk sugar, lemon juice and mayonnaise and stir through the salad. Chill until serving."
+  ],
+  "myplate-brown-rice-pilaf": [
+    "Cook brown rice in water until tender, then leave it covered off the heat for a few minutes.",
+    "Fluff the rice and fold in almonds, parsley, garlic powder and pepper."
+  ],
+  "myplate-cabbage-salad": [
+    "Toss shredded cabbage and carrot with sliced celery, pepper, onion and herbs.",
+    "Whisk mayonnaise, yogurt, mustard, lemon juice and sugar. Fold through the salad and refrigerate until serving."
+  ],
+  "myplate-cabbage-stir-fry": [
+    "Heat oil in a wide pan and stir-fry onion and green pepper until they start to soften.",
+    "Add cabbage and garlic and stir-fry until crisp-tender. Add soy sauce and toss before serving."
+  ],
+  "myplate-cajun-catfish": [
+    "Combine cornmeal with paprika, garlic and onion powders, oregano, peppers and salt. Pat the thawed fillets dry and coat both sides.",
+    "Arrange on a sprayed baking tray and bake at 220°C (425°F) until the coating crisps and the fish reaches 63°C (145°F)."
+  ],
+  "myplate-chicken-mole": [
+    "Simmer the chicken pieces in water until they reach 74°C (165°F). Set the chicken aside and reserve the cooking liquid.",
+    "Whisk the chilli powder, oregano, cocoa, flour, pepper and garlic powder with water. Cook the mixture with some of the reserved liquid until thickened, then stir in peanut butter.",
+    "Return the chicken to the sauce and simmer gently to coat and heat through."
+  ],
+  "myplate-chicken-rice-soup": [
+    "Bring broth, uncooked rice, vegetables and seasonings to a simmer. Cook until the rice and vegetables are tender.",
+    "Add diced cooked chicken and heat to 74°C (165°F). Stir in dried parsley and adjust seasoning to taste."
+  ],
+  "myplate-chicken-salad": [
+    "Dice the chilled cooked chicken and finely chop celery and onion.",
+    "Fold together with pickle relish and mayonnaise. Refrigerate until serving."
+  ],
+  "myplate-chicken-stew": [
+    "Simmer chicken with garlic, onion, seasonings, bay and water, then add tomatoes, celery, potatoes and carrots.",
+    "Cook until the vegetables are tender and the chicken reaches 74°C (165°F). Remove the bay leaves, cut up the chicken and stir it back into the stew with parsley."
+  ],
+  "myplate-chickpea-dip": [
+    "Drain and rinse the chickpeas. Blend with garlic, yogurt, lemon juice and oil.",
+    "Season with salt, paprika and pepper, blending again until as smooth as you like. Refrigerate until serving."
+  ],
+  "myplate-citrus-chicken": [
+    "Coat the thighs with lime juice, oregano, cumin, salt and pepper. Refrigerate while they marinate.",
+    "Roast at 200°C (400°F) until the thickest part away from the bone reaches 74°C (165°F). Serve with orange slices if using."
+  ],
+  "myplate-citrus-salad": [
+    "Peel and segment the grapefruit and orange, removing seeds. Arrange over the greens with sliced red onion.",
+    "Whisk cider vinegar, lime juice, oil, water, pepper and cumin, then drizzle over the salad."
+  ],
+  "myplate-corn-soup": [
+    "Brown the ground beef with onion and garlic, breaking it into crumbles. Cook the beef to 71°C (160°F).",
+    "Add both kinds of corn, water and seasonings. Bring to a simmer and cook until the flavors come together."
+  ],
+  "myplate-cornmeal-pancakes": [
+    "Mix cornmeal with baking powder, baking soda, salt and sugar. Whisk melted butter, water, evaporated milk, vinegar and egg separately.",
+    "Stir to make a batter. Cook ladlefuls on a hot skillet until bubbles form and the edges set, then flip and finish the second side."
+  ],
+  "myplate-cream-broccoli-soup": [
+    "Simmer onion, broccoli, thyme, bay and garlic powder in the broth until tender. Remove the bay leaves.",
+    "Cook flour in oil, then gradually whisk in milk and simmer until slightly thickened. Stir into the broth, season, and blend if a smooth soup is preferred."
+  ],
+  "myplate-creole-beans": [
+    "Soften celery, green pepper and onion in oil.",
+    "Stir in the tomatoes, garlic powder, pepper and cooked beans. Simmer until the vegetables are tender and the sauce thickens."
+  ],
+  "myplate-cuban-salad": [
+    "Whisk oil, lime juice, minced garlic, salt and pepper together.",
+    "Toss the lettuce, tomato, red onion and radishes with the dressing just before serving."
+  ],
+  "myplate-curried-squash-stew": [
+    "Sauté onion, garlic and celery in oil. Stir in cinnamon and curry powder and cook briefly until fragrant.",
+    "Add the chopped squashes and tomatoes. Simmer until nearly tender, then add drained beans and cook until the squash is soft."
+  ],
+  "myplate-curry-vegetable-dip": [
+    "Stir together yogurt, salad dressing, sugar, curry powder and pepper.",
+    "Fold in shredded carrots and green onions. Chill before serving."
+  ],
+  "myplate-dirty-rice": [
+    "Whisk the egg with the listed water and scramble it until set. Brown the beef with onion and pepper in oil until the beef reaches 71°C (160°F).",
+    "Stir in drained peas and kidney beans, cooked rice, egg and black pepper. Cook until the mixture reaches 74°C (165°F)."
+  ],
+  "myplate-egg-salad": [
+    "Chop the hard-boiled eggs. Combine relish, salt, mustard and mayonnaise in a bowl.",
+    "Gently fold the eggs into the dressing and refrigerate until serving."
+  ],
+  "myplate-enchilada-bake": [
+    "Soften onion and garlic in oil, then stir in beans, corn, cumin and part of the salsa.",
+    "Layer the tortillas, bean mixture, remaining salsa and cheese in a baking dish. Bake at 180°C (350°F) until bubbling and 74°C (165°F) in the center."
+  ],
+  "myplate-fiesta-hummus": [
+    "Blend drained chickpeas with cumin, salt, cayenne, garlic, yogurt, lime juice and sesame oil.",
+    "Fold in finely chopped jalapeño and cilantro. Refrigerate until serving."
+  ],
+  "myplate-fish-spinach": [
+    "Soften onion and garlic in oil, then simmer the tomatoes and water. Stir in spinach and chopped olives.",
+    "Nestle cod in the sauce, cover and simmer gently until the fish flakes and reaches 63°C (145°F)."
+  ],
+  "myplate-fish-tacos": [
+    "Toss chopped onion, cilantro and cabbage together for the topping. Dust the fish with chilli powder.",
+    "Cook the fish in a hot skillet until it flakes and reaches 63°C (145°F). Break into pieces and fill warmed tortillas with the fish and cabbage topping."
+  ],
+  "myplate-fried-rice": [
+    "Scramble the eggs in some of the oil until set, then take them out of the pan. Stir-fry vegetables, cooked chicken, rice and green onions in the remaining oil.",
+    "Return the eggs and toss with the optional sauce. Continue stirring over heat until the mixture reaches 74°C (165°F)."
+  ],
+  "myplate-fruit-salad": [
+    "Drain the fruit cocktail, slice the banana and cut the orange and apple into bite-sized pieces.",
+    "Fold the fruit into the yogurt and chill until serving."
+  ],
+  "myplate-fruit-smoothie": [
+    "Peel and slice the banana and cut up the peaches or strawberries.",
+    "Blend fruit with yogurt and juice until smooth. Pour and serve cold."
+  ],
+  "myplate-garden-chili": [
+    "Cook ground beef with the green pepper, onion and celery, breaking up the beef until it reaches 71°C (160°F).",
+    "Stir in drained kidney beans, corn, tomato sauce, chopped tomatoes and the spices. Simmer until thickened."
+  ],
+  "myplate-garden-frittata": [
+    "Dice the potatoes and sauté in olive oil until tender. Add onion, bell pepper and kale and cook until softened.",
+    "Pour in the beaten seasoned eggs and cook over low heat until the edges set. Finish in a 180°C (350°F) oven until the center reaches 71°C (160°F)."
+  ],
+  "myplate-gazpacho": [
+    "Soak the bread in some of the cold water, then blend with the larger portions of tomato, cucumber and pepper, plus garlic, oil, vinegar and seasoning.",
+    "Adjust the texture with cold water and chill thoroughly. Serve with the finely chopped tomato, onion, pepper and hard-cooked egg."
+  ],
+  "myplate-glazed-carrots": [
+    "Cut the carrots into evenly sized pieces and simmer in the water until just tender.",
+    "Add margarine, black pepper and sugar. Cook uncovered, tossing the carrots until the liquid reduces to a glaze."
+  ],
+  "myplate-greek-salad": [
+    "Combine chopped romaine, cucumber and tomato with sliced red onion and crumbled feta.",
+    "Whisk olive oil, lemon juice, oregano and optional salt. Toss with the vegetables just before serving."
+  ],
+  "myplate-jollof-rice": [
+    "Sauté the onion, peppers and ginger in oil. Stir in tomatoes, tomato paste and spices and simmer to concentrate the sauce.",
+    "Add rice and enough broth and water to cook it, then cover and simmer until tender. Fold in cooked meat and heat to 74°C (165°F)."
+  ],
+  "myplate-leafy-tofu": [
+    "Drain and cube tofu. Brown it in oil, turning the pieces gently.",
+    "Add spinach and soy sauce and toss until the spinach wilts. Finish with toasted sesame seeds."
+  ],
+  "myplate-lentil-soup": [
+    "Soften onion, carrots, garlic and pepper flakes in oil. Add tomatoes, bay leaf, rinsed lentils and broth.",
+    "Simmer until the lentils are tender, then remove the bay leaf and season with salt and pepper."
+  ],
+  "myplate-lentil-stew": [
+    "Sauté onion in oil. Add garlic powder, carrots, rinsed lentils, diced tomatoes, water and chilli powder.",
+    "Bring to a boil, lower the heat and simmer until the lentils are tender and the stew has thickened."
+  ],
+  "myplate-lentil-tacos": [
+    "Simmer rinsed lentils in water with chopped pepper and garlic until tender.",
+    "Stir in tomato paste, chilli flakes if using, chilli powder, cumin, basil and optional raisins. Simmer uncovered to a thick, spoonable taco filling."
+  ],
+  "myplate-oat-bran-muffins": [
+    "Combine oat bran, sugar, cinnamon and baking powder. Separately whisk egg, orange juice, milk, oil, applesauce and mashed banana.",
+    "Fold the mixtures together with dried fruit. Bake in a muffin pan at 200°C (400°F) until set and a toothpick comes out clean."
+  ],
+  "myplate-oatmeal-bread": [
+    "Pour boiling water over oats and salt, then cool to lukewarm. Dissolve the yeast in the listed warm water.",
+    "Mix yeast, oats, molasses, oil and both flours. Knead until supple, cover and let rise until doubled.",
+    "Shape into loaves, let rise again in loaf pans and bake at 180°C (350°F) until evenly browned and baked through. Cool before slicing."
+  ],
+  "myplate-panned-cabbage": [
+    "Melt butter in a skillet and add shredded cabbage, salt, pepper and water. Cover and cook until just tender.",
+    "Uncover to evaporate excess liquid, then stir in the lemon juice just before serving."
+  ],
+  "myplate-parsnip-soup": [
+    "Soften onion, celery and garlic in oil. Add parsnips, potato, broth, water and the listed seasonings.",
+    "Simmer until the root vegetables are tender. Blend until smooth and stir in margarine if using."
+  ],
+  "myplate-pasta-bolognese": [
+    "Soften the diced carrot, celery and onion in oil. Add ground beef, break it into crumbles and cook to 71°C (160°F).",
+    "Stir in the tomatoes with their juices, tomato paste, milk and water. Simmer until thick enough to coat pasta.",
+    "Boil and drain the pasta. Serve with the sauce and Parmesan."
+  ],
+  "myplate-pasta-primavera": [
+    "Boil the pasta until just tender and drain. In a wide skillet, sauté the chopped vegetables in oil.",
+    "Add the tomatoes, margarine and seasonings. Toss with the pasta until hot, then top with Parmesan."
+  ],
+  "myplate-pasta-salad": [
+    "Cook, drain and cool the pasta. Chop the celery, pepper, carrots and broccoli.",
+    "Toss the pasta and vegetables with mayonnaise, garlic powder and pepper. Chill until serving."
+  ],
+  "myplate-pasta-vegetables": [
+    "Sauté onion, green pepper and garlic in olive oil until softened. Add halved tomatoes, basil and oregano and cook until the tomatoes release their juices.",
+    "Toss with cooked pasta. Season if desired and finish with grated Parmesan."
+  ],
+  "myplate-peanut-stew": [
+    "Sauté onion, ginger and garlic in olive oil. Add cumin, salt, peanut butter, tomato paste, diced tomatoes and broth, stirring until smooth.",
+    "Add potato and simmer until tender. Stir in kale and cook just until tender.",
+    "Finish with lime zest, lime juice and chopped peanuts."
+  ],
+  "myplate-pico-de-gallo": [
+    "Chop the tomatoes, onion, cilantro and seeded jalapeño and mince the garlic.",
+    "Toss with lime juice and salt. Let stand briefly so the juices mingle, then stir again before serving."
+  ],
+  "myplate-potato-salad": [
+    "Boil potatoes until fork-tender, drain, and cool. Cut into bite-sized pieces if necessary.",
+    "Fold together with onion, celery, mayonnaise and pickle relish. Refrigerate until serving."
+  ],
+  "myplate-potato-soup": [
+    "Sauté onion and celery in margarine. Add potatoes, seasonings and enough of the listed water to cook the potatoes until tender.",
+    "Whisk dry milk and flour into the remaining cool water. Stir into the soup and simmer, stirring, until thickened."
+  ],
+  "myplate-pumpkin-soup": [
+    "Blend white beans with onion and water until smooth. Put the mixture in a saucepan with pumpkin, broth and thyme.",
+    "Bring to a gentle simmer and stir until hot and evenly combined. Season to taste."
+  ],
+  "myplate-refried-beans": [
+    "Soak the pinto beans, drain and simmer in fresh water until very tender. Reserve some cooking liquid.",
+    "Sauté onion and garlic in oil. Add cumin and drained beans, mash as they heat, and loosen with cooking liquid as needed."
+  ],
+  "myplate-rice-dessert": [
+    "Drain the pineapple if the mixture would otherwise be too loose. Mix chilled cooked rice with yogurt and applesauce.",
+    "Fold in the pineapple and raisins and refrigerate until serving."
+  ],
+  "myplate-rice-salad": [
+    "Cool the cooked brown rice and peas promptly. Dice the celery and peppers.",
+    "Toss the rice, peas, vegetables and raisins with mayonnaise, French dressing and optional salt. Serve chilled."
+  ],
+  "myplate-roast-chicken": [
+    "Rub the chicken with oil, Italian seasoning, garlic powder and optional salt and pepper. Set it breast-side up in a roasting pan.",
+    "Roast at 190°C (375°F) until a thermometer reads 74°C (165°F) in the thickest part of the breast and innermost thigh and wing, avoiding bone. Let rest before carving."
+  ],
+  "myplate-salmon-burgers": [
+    "Drain and flake the fish. Mix with cracker crumbs, chopped onion, milk, beaten eggs, celery if using, and seasonings.",
+    "Shape into patties and brown both sides in a nonstick skillet over medium heat. Cook until the centers reach 71°C (160°F)."
+  ],
+  "myplate-salmon-loaf": [
+    "Flake the salmon and mix with bread crumbs, onion, melted margarine, celery, milk, lemon juice, parsley and beaten eggs.",
+    "Pack into a loaf pan and bake at 180°C (350°F) until set and 74°C (165°F) in the center. Rest before slicing."
+  ],
+  "myplate-scallion-rice": [
+    "Cook the brown rice in unsalted water according to the packet. Chop the scallions.",
+    "Stir the bouillon granules and scallions into the hot rice and fluff before serving."
+  ],
+  "myplate-scrambled-tofu": [
+    "Drain and crumble the tofu. Sauté it in butter with the bean sprouts until the sprouts are thoroughly cooked.",
+    "Beat the eggs, pour them into the pan and stir until fully set. Season to taste."
+  ],
+  "myplate-skillet-catfish": [
+    "Mix cornmeal with oregano, cayenne, thyme, paprika, salt and pepper. Pat the fillets dry and coat them.",
+    "Pan-fry in the oil over medium heat, turning once, until both sides are crisp and the fish reaches 63°C (145°F). Serve with citrus wedges."
+  ],
+  "myplate-skillet-lasagna": [
+    "Cook the noodles according to the package. Mix ricotta with Parmesan, Italian seasoning and the squeezed spinach.",
+    "Layer sauce, pasta and the spinach-ricotta mixture in a skillet and top with mozzarella. Cover and heat gently until the cheese melts and the center reaches 74°C (165°F)."
+  ],
+  "myplate-snappy-rice-dish": [
+    "Simmer bite-sized vegetables in broth or water until tender.",
+    "Add cooked rice and drained canned beans and heat to 74°C (165°F). Season with optional dill and pepper."
+  ],
+  "myplate-spanish-frittata": [
+    "Thinly slice the potatoes and cook with chopped onion in oil until tender. Beat eggs with salt and pepper.",
+    "Combine eggs and potato mixture in an oven-safe skillet. Cook until the edges set, then finish in a 180°C (350°F) oven until the center reaches 71°C (160°F)."
+  ],
+  "myplate-spanish-omelet": [
+    "Cook the sliced potatoes until just tender. Sauté onion, zucchini, peppers and mushrooms and combine with the potatoes.",
+    "Beat eggs, egg whites and seasonings, then add the vegetables and cheese. Cook in an oven-safe skillet and finish in a 180°C (350°F) oven until set and 71°C (160°F) in the center."
+  ],
+  "myplate-spanish-rice": [
+    "Sauté green pepper and onion in oil. Stir in the spices and uncooked rice.",
+    "Add the tomatoes with their juices and the water. Cover and simmer until the rice is tender, then fluff."
+  ],
+  "myplate-squash-soup": [
+    "Sauté onions, carrots and garlic in oil until softened. Add tomato sauce, broth, cooked squash, oregano and basil.",
+    "Simmer until the carrots are tender. Blend part or all of the soup to the desired consistency."
+  ],
+  "myplate-summer-salad": [
+    "Slice the green onions and mushrooms and chop the walnuts and parsley. Toss with the greens.",
+    "Add the listed tangy dressing at the table or toss just before serving."
+  ],
+  "myplate-sunshine-rice": [
+    "Sauté celery and onion in oil. Add water, orange and lemon juices, hot sauce and dry rice.",
+    "Bring to a simmer, cover and cook until the rice is tender. Fluff and stir in the almonds."
+  ],
+  "myplate-sweet-acorn-squash": [
+    "Halve the squash and scoop out the seeds. Place the halves in a baking dish and season with orange juice, cinnamon and nutmeg.",
+    "Bake at 190°C (375°F) until the flesh is easily pierced with a fork. Spoon any pan juices over the squash."
+  ],
+  "myplate-sweet-potato-pie": [
+    "Whisk egg whites with orange juice, spices, sugar, zest, milk, melted butter and salt. Stir in the mashed sweet potatoes until smooth.",
+    "Pour into the unbaked shell. Bake at 180°C (350°F) until the filling is set and reaches 71°C (160°F), then cool before slicing."
+  ],
+  "myplate-sweet-potato-pone": [
+    "Mix the grated sweet potatoes with molasses, ginger, baking powder, salt and oil.",
+    "Spread in a baking dish and bake at 180°C (350°F) until the center is firm and the edges are browned. Rest before cutting."
+  ],
+  "myplate-taco-salad": [
+    "Brown ground beef with cumin and chilli powder until it reaches 71°C (160°F). Stir in the beans and heat through.",
+    "Put lettuce in a bowl with onion, tomato, corn, cheese and tortilla chips. Add the beef and beans and dress with yogurt mixed with salsa."
+  ],
+  "myplate-tofu-broccoli": [
+    "Drain, cube and brown the tofu in some of the oil. Set it aside.",
+    "Stir-fry garlic, scallions and broccoli in the remaining oil, then add water and cover briefly to steam.",
+    "Return the tofu, toss with soy sauce and pepper flakes and finish with fresh herbs."
+  ],
+  "myplate-tofu-salad": [
+    "Drain and crumble the tofu. Stir mayonnaise, mustard and soy sauce together in a bowl.",
+    "Fold in the tofu, diced celery, onion, pepper and parsley. Refrigerate until serving."
+  ],
+  "myplate-tortilla-pizzas": [
+    "Brush the tortillas lightly with oil and bake until they begin to crisp. Spread with refried beans and taco sauce.",
+    "Top with chopped onion, chiles, vegetables and mozzarella. Return to a 200°C (400°F) oven until the cheese melts, then add cilantro if using."
+  ],
+  "myplate-turkey-stew": [
+    "Sauté onion and garlic in oil. Add carrots, celery, potato, tomatoes and water and simmer until the potatoes are tender.",
+    "Add cooked turkey and the seasonings. Simmer until the turkey reaches 74°C (165°F)."
+  ],
+  "myplate-turnip-pancakes": [
+    "Mix the flour, pepper, egg, garlic, soy sauce and water. Stir in grated turnip, carrot and green onion.",
+    "Fry spoonfuls in oil until both sides are golden and the middle is set. Serve with the dipping sauce made from soy sauce, vinegar, sugar and green onion."
+  ],
+  "myplate-vegetable-pizza": [
+    "Spread the sauce on the pizza shell and top with chopped broccoli, shredded carrot, sliced pepper and cheese.",
+    "Bake according to the shell directions until the crust crisps, vegetables soften and cheese melts."
+  ],
+  "myplate-vegetable-tacos": [
+    "Sauté onion, garlic, jalapeño, bell pepper and mushrooms in a nonstick skillet until the vegetables are tender. Season with cumin, salt and pepper.",
+    "Warm the corn tortillas and fill with the cooked vegetables, chopped tomato and cilantro."
+  ],
+  "myplate-veggie-quesadillas": [
+    "Chop the vegetables finely and sauté in a sprayed skillet until tender and fairly dry.",
+    "Scatter cheese and vegetables over half of each tortilla and fold. Toast both sides over medium heat until crisp and the cheese melts, then cut and serve with salsa."
+  ],
+  "myplate-white-chili": [
+    "Soften bell pepper, onion, green chile and garlic in oil. Fry the spices briefly, then add broth and beans and bring to a simmer.",
+    "Stir in milk and cooked chicken and heat to 74°C (165°F), stirring to avoid scorching. Top with cilantro and toasted tortilla squares."
+  ],
+  "myplate-zesty-lemon-fish": [
+    "Lay the fish and onion in a baking dish. Stir lemon juice with oil, lemon pepper, parsley and optional paprika, then drizzle over the fish.",
+    "Bake at 190°C (375°F) until the onion softens and the fish flakes and reaches 63°C (145°F)."
+  ],
+  "pad-thai": [
+    "Soak the rice noodles as directed on the packet until pliable, then drain. Crush the peanuts and beat the egg.",
+    "In a hot nonstick pan stir-fry the shrimp until the flesh is firm and opaque. Push them aside and scramble the egg until set.",
+    "Toss in the noodles and soy sauce until the noodles are tender and coated. Scatter the crushed peanuts over each serving."
+  ],
+  "paneer-curry": [
+    "Wilt the spinach with a splash of water, cool briefly, then blend to a purée.",
+    "Soften diced onion and minced garlic in the optional butter or a splash of water. Stir in the spinach and bring to a gentle simmer.",
+    "Add cubed paneer and simmer briefly to heat it through."
+  ],
+  "potato-coconut-curry": [
+    "Dice the potatoes and slice the onion. Soften the onion with a splash of coconut milk in a saucepan.",
+    "Add the potatoes and remaining coconut milk. Simmer gently, covered, until a fork slips through the potatoes.",
+    "If using spinach, stir it through at the end until wilted."
+  ],
+  "tomato-pasta": [
+    "Boil the pasta until just tender. Reserve a little pasta water before draining.",
+    "Soften chopped garlic in olive oil, then add diced tomatoes and simmer until they collapse into a sauce.",
+    "Toss in the pasta, loosening with the reserved water as needed. Take off the heat and grate Parmesan over it."
+  ],
+  "vegan-pad-thai": [
+    "Prepare and drain the rice noodles according to the packet. Drain the cooked chickpeas and pat them dry.",
+    "Warm the chickpeas in a wide pan, then toss with the noodles and coconut aminos until hot throughout. Finish with the optional sunflower seeds."
+  ]
+}

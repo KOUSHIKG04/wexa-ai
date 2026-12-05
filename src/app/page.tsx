@@ -1,43 +1,39 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ShieldAlert } from "lucide-react";
-import Link from "next/link";
+import Image from "next/image";
 import HowItWorks from "@/components/HowItWorks";
 
 export default function HomePage() {
   return (
     <main id="main-content" tabIndex={-1} className="home-page">
-      <section className="site-frame home-hero">
-        <div className="hero-copy">
-          <h1>Know what’s<br className="hero-break" /> on your <em>plate.</em></h1>
-          <p>Compare recipes against the allergens you avoid. See which ingredients match and find substitutions in the recipe network.</p>
-          <Link href="/recipes" className="action-button">
-            Explore Recipe Network <ArrowRight size={17} aria-hidden="true" />
-          </Link>
+      <section className="home-hero" aria-labelledby="home-title">
+        <svg aria-hidden="true" className="hero-tone-filter" width="0" height="0">
+          <defs>
+            <filter id="hero-leaf-tone" colorInterpolationFilters="sRGB">
+              <feColorMatrix type="saturate" values="0" />
+              <feComponentTransfer>
+                <feFuncR type="table" tableValues=".063 .10 .23 .72 .90 .96 .97" />
+                <feFuncG type="table" tableValues=".227 .30 .46 .80 .92 .97 .98" />
+                <feFuncB type="table" tableValues=".173 .23 .34 .62 .81 .90 .95" />
+              </feComponentTransfer>
+            </filter>
+          </defs>
+        </svg>
+        <div className="home-hero-art" aria-hidden="true">
+          <Image
+            src="/banana-canopy.webp"
+            alt=""
+            width={1152}
+            height={2048}
+            sizes="(min-width: 48rem) 46rem, 100vw"
+            preload
+          />
         </div>
-
-        <figure className="example-sheet">
-          <figcaption>
-            <span>Example comparison</span>
-            <span className="example-filter"><Check size={14} aria-hidden="true" /> Avoiding dairy</span>
-          </figcaption>
-          <div className="example-comparison">
-            <div className="example-recipe">
-              <span>Tomato Parmesan Pasta</span>
-              <span className="example-conflict"><ShieldAlert size={15} aria-hidden="true" /> Dairy match</span>
-            </div>
-            <div className="example-trace">
-              <span>Parmesan</span>
-              <span><ArrowDown size={13} aria-hidden="true" /> Suggested swap</span>
-              <strong>Nutritional Yeast</strong>
-            </div>
-            <div className="example-recipe">
-              <span>Black Bean Tacos</span>
-              <span className="example-clear"><Check size={15} aria-hidden="true" /> No recorded match</span>
-            </div>
-          </div>
-          <Link href="/recipes?allergen=Dairy" className="example-link">
-            Compare recipes with dairy selected <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </figure>
+        <div className="site-frame home-hero-content">
+          <h1 id="home-title">
+            <span>Know what’s</span>{" "}
+            <span className="home-hero-emphasis">on your plate.</span>
+          </h1>
+          <p className="home-hero-tagline">Check allergens and find ingredient swaps.</p>
+        </div>
       </section>
 
       <HowItWorks />

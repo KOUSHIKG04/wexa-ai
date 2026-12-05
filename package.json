@@ -9,6 +9,8 @@
     "lint": "eslint",
     "seed": "tsx scripts/seed.ts",
     "seed:catalog": "tsx scripts/seed.ts --catalog-only",
+    "seed:india": "tsx scripts/seed.ts --india-only",
+    "seed:substitutions": "tsx scripts/seed.ts --substitutions-only",
     "seed:reset": "tsx scripts/seed.ts --reset"
   },
   "dependencies": {

@@ -2,10 +2,12 @@ import { createHash } from "node:crypto";
 import type { Driver } from "neo4j-driver";
 import catalogData from "./myplate-recipes.json";
 
-interface CatalogRecipe {
+export interface CatalogRecipe {
   id: string;
   name: string;
-  category: string;
+  category?: string;
+  description?: string;
+  region?: string;
   prepMinutes?: number;
   sourceUrl: string;
   ingredients: {
@@ -17,7 +19,7 @@ interface CatalogRecipe {
   }[];
 }
 
-const recipes: CatalogRecipe[] = catalogData;
+const myPlateRecipes: CatalogRecipe[] = catalogData;
 const graphIngredients = new Map<string, string>([
   ["peanut butter", "peanut-butter"],
   ["peanuts", "peanuts"],
@@ -29,6 +31,7 @@ const graphIngredients = new Map<string, string>([
   ["parmesan cheese", "parmesan"],
   ["parmesan cheese (grated)", "parmesan"],
   ["butter", "butter"],
+  ["paneer", "paneer"],
   ["egg", "egg"],
   ["eggs", "egg"],
   ["large egg", "egg"],
@@ -47,14 +50,27 @@ const graphIngredients = new Map<string, string>([
   ["reduced sodium soy sauce", "soy-sauce"],
 ]);
 
-export async function seedMyPlate(driver: Driver, allergens: ReadonlyArray<{ id: string; name: string }>) {
+type AllergenSeed = ReadonlyArray<{ id: string; name: string }>;
+
+export function seedMyPlate(driver: Driver, allergens: AllergenSeed) {
+  if (myPlateRecipes.length !== 100) throw new Error("Expected 100 MyPlate recipes.");
+  return seedSourcedCatalog(driver, allergens, myPlateRecipes, "MyPlate Kitchen", ["https://myplate.food/recipes/"]);
+}
+
+export async function seedSourcedCatalog(
+  driver: Driver,
+  allergens: AllergenSeed,
+  recipes: CatalogRecipe[],
+  collection: string,
+  sourcePrefixes: string[],
+) {
   const allowed = new Set(allergens.map(({ id }) => id));
-  if (recipes.length !== 100 || new Set(recipes.map(({ id }) => id)).size !== recipes.length) {
-    throw new Error("Expected 100 unique MyPlate recipe IDs.");
+  if (!recipes.length || new Set(recipes.map(({ id }) => id)).size !== recipes.length) {
+    throw new Error(`Expected unique recipe IDs for ${collection}.`);
   }
 
   const ingredientRows = recipes.flatMap((recipe) => {
-    if (!recipe.name || !recipe.ingredients.length || !recipe.sourceUrl.startsWith("https://myplate.food/recipes/")) {
+    if (!recipe.name || !recipe.ingredients.length || !sourcePrefixes.some((prefix) => recipe.sourceUrl.startsWith(prefix))) {
       throw new Error(`Incomplete source record for ${recipe.id}.`);
     }
 
@@ -66,7 +82,7 @@ export async function seedMyPlate(driver: Driver, allergens: ReadonlyArray<{ id:
       const hash = createHash("sha256").update(label).digest("hex").slice(0, 24);
       return {
         recipeId: recipe.id,
-        ingredientId: graphIngredients.get(label) ?? `myplate-ingredient-${hash}`,
+        ingredientId: graphIngredients.get(label) ?? `${collection === "MyPlate Kitchen" ? "myplate" : "india"}-ingredient-${hash}`,
         name: ingredient.name,
         quantity: ingredient.quantity,
         unit: ingredient.unit,
@@ -93,11 +109,12 @@ export async function seedMyPlate(driver: Driver, allergens: ReadonlyArray<{ id:
             r.description = item.description,
             r.prepMinutes = item.prepMinutes,
             r.sourceUrl = item.sourceUrl,
-            r.collection = "MyPlate Kitchen"
+            r.collection = item.collection,
+            r.region = item.region
       `, {
-        recipes: recipes.map(({ id, name, category, prepMinutes, sourceUrl }) => ({
-          id, name, sourceUrl, prepMinutes: prepMinutes ?? null,
-          description: `${category} from the USDA MyPlate Kitchen collection.`,
+        recipes: recipes.map(({ id, name, category, description, region, prepMinutes, sourceUrl }) => ({
+          id, name, sourceUrl, collection, region: region ?? null, prepMinutes: prepMinutes ?? null,
+          description: description ?? `${category} from the USDA MyPlate Kitchen collection.`,
         })),
       });
 
@@ -116,7 +133,7 @@ export async function seedMyPlate(driver: Driver, allergens: ReadonlyArray<{ id:
 
       const counts = relations.records[0];
       if (Number(counts?.get("recipes")) !== recipes.length || Number(counts?.get("ingredients")) !== ingredientRows.length) {
-        throw new Error("The graph did not receive the complete MyPlate catalog.");
+        throw new Error(`The graph did not receive the complete ${collection} catalog.`);
       }
 
       await transaction.run(`

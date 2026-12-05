@@ -1,7 +1,10 @@
 import { isInt } from "neo4j-driver";
 import { driver } from "./db";
-import { LIST_RECIPES_QUERY, RECIPE_DETAILS_QUERY, SAFE_SUBSTITUTIONS_QUERY } from "./queries";
+import recipeMethods from "./recipe-methods.json";
+import { LIST_RECIPES_QUERY, RECIPE_DETAILS_QUERY, RECIPE_SUBSTITUTION_CANDIDATES_QUERY } from "./queries";
 import type { RecipeDetailsResponse, RecipeEntry, RecipeIngredient } from "./types";
+
+const cookingStepsById: Record<string, string[]> = recipeMethods;
 
 const catalogTtlMs = 60_000;
 let catalog: { expires: number; entries: RecipeEntry[] } | undefined;
@@ -20,6 +23,7 @@ async function readCatalog(): Promise<RecipeEntry[]> {
     difficulty: record.get("difficulty") ?? null,
     prepMinutes: record.get("prepMinutes") == null ? null : toNumber(record.get("prepMinutes")),
     cuisine: record.get("cuisine"),
+    region: record.get("region") ?? null,
     allergens: record.get("allergens") ?? [],
   }));
 }
@@ -40,7 +44,7 @@ export async function getRecipeDetails(recipeId: string, excludedAllergens: stri
   const [details, paths] = await Promise.all([
     driver.executeQuery(RECIPE_DETAILS_QUERY, { recipeId }),
     excludedAllergens.length
-      ? driver.executeQuery(SAFE_SUBSTITUTIONS_QUERY, { recipeId, excludedAllergens })
+      ? driver.executeQuery(RECIPE_SUBSTITUTION_CANDIDATES_QUERY, { recipeId, excludedAllergens })
       : undefined,
   ]);
   const record = details.records[0];
@@ -51,6 +55,19 @@ export async function getRecipeDetails(recipeId: string, excludedAllergens: stri
     allergens: ingredient.allergens ?? [],
   }));
 
+  const excluded = new Set(excludedAllergens);
+  const substitutions = paths?.records
+    .filter((path) => (path.get("replacementAllergens") as string[])
+      .every((allergen) => !excluded.has(allergen)))
+    .map((path) => ({
+      unsafeIngredient: path.get("unsafeIngredient"),
+      allergen: path.get("allergen"),
+      replacement: path.get("replacement"),
+      hops: toNumber(path.get("hops")),
+      notes: path.get("notes") ?? undefined,
+      sourceUrl: path.get("sourceUrl") ?? undefined,
+    })) ?? [];
+
   return {
     recipe: {
       id: record.get("id"),
@@ -59,14 +76,11 @@ export async function getRecipeDetails(recipeId: string, excludedAllergens: stri
       difficulty: record.get("difficulty") ?? null,
       prepMinutes: record.get("prepMinutes") == null ? null : toNumber(record.get("prepMinutes")),
       cuisine: record.get("cuisine"),
+      region: record.get("region") ?? null,
       sourceUrl: record.get("sourceUrl") ?? null,
       ingredients,
+      cookingSteps: Object.hasOwn(cookingStepsById, recipeId) ? cookingStepsById[recipeId] : [],
     },
-    substitutions: paths?.records.map((path) => ({
-      unsafeIngredient: path.get("unsafeIngredient"),
-      allergen: path.get("allergen"),
-      replacement: path.get("replacement"),
-      hops: toNumber(path.get("hops")),
-    })) ?? [],
+    substitutions,
   };
 }

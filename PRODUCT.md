@@ -23,4 +23,4 @@ SafePlate connects recipes, ingredients, allergens, and possible replacements. T
 
 ## Brand commitments
 
-Keep the SafePlate name, the leaf mark, and the existing green and off-white theme.
+Keep the SafePlate name, the plate-and-cutlery mark, and the existing green and off-white theme.

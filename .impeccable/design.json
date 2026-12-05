@@ -5,7 +5,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Manrope",
-        "purpose": "Homepage headline and heavier accent word."
+        "purpose": "Homepage headline."
       },
       "body": {
         "displayName": "Manrope",
@@ -53,9 +53,9 @@
     {
       "name": "Primary navigation",
       "kind": "nav",
-      "description": "Underlines the current destination.",
+      "description": "Uses a sage surface to mark the current destination.",
       "html": "<nav class=\"ds-nav\"><a href=\"#home\">Home</a><a href=\"#recipes\" aria-current=\"page\">Recipe Network</a></nav>",
-      "css": ".ds-nav { display: flex; gap: 1.5rem; } .ds-nav a { display: block; padding: 1rem .15rem; border-bottom: 2px solid transparent; color: var(--body-ink, #526257); text-decoration: none; font: 650 .9rem var(--font-manrope, Manrope), sans-serif; } .ds-nav a:hover, .ds-nav a[aria-current] { color: var(--ink, #153b2d); border-color: var(--green, #28664a); }"
+      "css": ".ds-nav { display: flex; gap: 1.5rem; } .ds-nav a { display: block; padding: .75rem .625rem; border-radius: .45rem; color: var(--body-ink, #526257); text-decoration: none; font: 650 .9rem var(--font-manrope, Manrope), sans-serif; } .ds-nav a:hover, .ds-nav a[aria-current] { color: var(--ink, #153b2d); background: var(--sage, #ecf0e5); }"
     },
     {
       "name": "Allergen match",
@@ -69,7 +69,7 @@
       "kind": "custom",
       "description": "Native checkbox for an allergen filter.",
       "html": "<label class=\"ds-allergen\"><input type=\"checkbox\" checked> Dairy</label>",
-      "css": ".ds-allergen { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; border-bottom: 1px solid var(--rule, #d3dbce); color: var(--ink, #153b2d); cursor: pointer; font: 600 .925rem var(--font-manrope, Manrope), sans-serif; } .ds-allergen input { width: 1rem; height: 1rem; accent-color: var(--green, #28664a); } .ds-allergen:hover { color: var(--green, #28664a); }"
+      "css": ".ds-allergen { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; color: var(--ink, #153b2d); cursor: pointer; font: 600 .925rem var(--font-manrope, Manrope), sans-serif; } .ds-allergen input { width: 1rem; height: 1rem; accent-color: var(--green, #28664a); } .ds-allergen:hover { color: var(--green, #28664a); }"
     },
     {
       "name": "No recorded match",
@@ -80,12 +80,12 @@
     }
   ],
   "narrative": {
-    "overview": "The homepage shows how the comparison works with a real recipe example. The Recipe Network and recipe details use a compact layout with prominent allergen matches.",
+    "overview": "A kitchen notebook opens with a real ingredient trail. The Recipe Network and detail screens keep allergens, ingredients, and quantities easy to compare.",
     "keyCharacteristics": [
       "Forest and off-white surfaces",
       "Recipe cards with paginated results",
-      "Text labels alongside status icons"
+      "Ingredient, allergen, and swap trail"
     ]
   },
-  "generatedAt": "2026-12-02T12:10:23.102Z"
+  "generatedAt": "2026-12-03T07:54:39.608Z"
 }

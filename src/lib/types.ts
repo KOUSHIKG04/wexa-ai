@@ -17,6 +17,7 @@ export interface RecipeEntry {
   difficulty: string | null;
   prepMinutes: number | null;
   cuisine: string;
+  region: string | null;
   allergens: string[];
 }
 
@@ -41,8 +42,10 @@ export interface RecipeDetailsData {
   difficulty: string | null;
   prepMinutes: number | null;
   cuisine: string;
+  region: string | null;
   sourceUrl: string | null;
   ingredients: RecipeIngredient[];
+  cookingSteps: string[];
 }
 
 export interface Substitute {
@@ -50,6 +53,8 @@ export interface Substitute {
   allergen: string;
   replacement: string;
   hops: number;
+  notes?: string;
+  sourceUrl?: string;
 }
 
 export interface RecipeDetailsResponse {

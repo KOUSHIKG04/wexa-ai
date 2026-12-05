@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ArrowUpRight,
   Clock3,
   Search,
   ShieldAlert,
@@ -9,6 +8,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Fragment, useMemo, useRef, useState, type MouseEvent } from "react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import {
   Pagination,
@@ -19,7 +19,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { applyProfile, profileQuery } from "@/lib/recipe-profile";
+import { applyProfile, getRecipeCollection, profileQuery, recipeCollections, type RecipeCollection } from "@/lib/recipe-profile";
 import { ALLERGENS, type RecipeEntry, type RecipeSummary } from "@/lib/types";
 
 const pageSize = 12;
@@ -27,21 +27,26 @@ const pageSize = 12;
 interface RecipeExplorerProps {
   recipes: RecipeEntry[];
   initialAllergens: string[];
+  initialCollection: RecipeCollection;
 }
 
-export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExplorerProps) {
+export default function RecipeExplorer({ recipes, initialAllergens, initialCollection }: RecipeExplorerProps) {
   const [selectedAllergens, setSelectedAllergens] = useState(initialAllergens);
+  const [collection, setCollection] = useState(initialCollection);
   const [search, setSearch] = useState("");
   const [requestedPage, setPage] = useState(1);
   const resultsHeading = useRef<HTMLHeadingElement>(null);
 
   const visibleRecipes = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
+    const collectionRecipes = recipes.filter((recipe) =>
+      getRecipeCollection(recipe) === collection,
+    );
     const matches = normalizedSearch
-      ? recipes.filter((recipe) => [recipe.name, recipe.description, recipe.cuisine].some((value) => value.toLowerCase().includes(normalizedSearch)))
-      : recipes;
+      ? collectionRecipes.filter((recipe) => [recipe.name, recipe.description, recipe.cuisine, recipe.region].some((value) => value?.toLowerCase().includes(normalizedSearch)))
+      : collectionRecipes;
     return applyProfile(matches, selectedAllergens);
-  }, [recipes, search, selectedAllergens]);
+  }, [recipes, collection, search, selectedAllergens]);
 
   function toggleAllergen(allergen: string) {
     setSelectedAllergens((current) => current.includes(allergen)
@@ -72,19 +77,42 @@ export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExpl
 
   return (
     <main id="main-content" tabIndex={-1} className="site-frame network-page">
-      <header className="page-heading">
+      <header className="network-heading">
         <h1>Recipe Network</h1>
-        <p>Choose the allergens you avoid and compare them against every recipe.</p>
+        <p>Compare recipes against the allergens you avoid.</p>
       </header>
 
-      <div className="network-layout">
-        <aside className="profile-panel" aria-labelledby="profile-title">
-          <div className="profile-heading">
-            <h2 id="profile-title"><ShieldCheck size={19} aria-hidden="true" /> Allergen profile</h2>
-            {hasProfile && <button type="button" className="text-button" onClick={() => { setSelectedAllergens([]); setPage(1); }}>Clear</button>}
+      <Tabs
+        className="recipe-results gap-0"
+        value={collection}
+        onValueChange={(value) => {
+          if (value === "india" || value === "western" || value === "other") {
+            setCollection(value);
+            setPage(1);
+          }
+        }}
+      >
+        <div className="network-toolbar">
+          <div className="search-field">
+            <Search size={18} aria-hidden="true" />
+            <input
+              type="search"
+              aria-label="Search recipes"
+              placeholder="Search dishes or regions"
+              value={search}
+              onChange={(event) => updateSearch(event.target.value)}
+            />
           </div>
-          <p>Check everything you want to avoid.</p>
-          <div className="allergen-options" role="group" aria-labelledby="profile-title">
+          <TabsList aria-label="Recipe collections">
+            {recipeCollections.map(({ value, label }) => (
+              <TabsTrigger key={value} value={value}>{label}</TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
+
+        <section className="network-profile" aria-labelledby="profile-title">
+          <h2 id="profile-title"><ShieldCheck size={18} aria-hidden="true" /> Allergen profile</h2>
+          <div className="allergen-options" role="group" aria-label="Allergens to avoid">
             {ALLERGENS.map((allergen) => (
               <label key={allergen} className="allergen-option">
                 <input
@@ -96,32 +124,21 @@ export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExpl
               </label>
             ))}
           </div>
-          <p className="profile-count">{selectedAllergens.length} selected</p>
-        </aside>
+        </section>
 
-        <section className="recipe-results" aria-labelledby="results-title">
-          <div className="results-toolbar">
+        <TabsContent value={collection} className="text-base">
+          <div className="network-results-heading">
             <h2 id="results-title" ref={resultsHeading} tabIndex={-1}>Recipes</h2>
-            <div className="search-field">
-              <Search size={18} aria-hidden="true" />
-              <input
-                type="search"
-                aria-label="Search recipes"
-                placeholder="Search recipes or cuisines"
-                value={search}
-                onChange={(event) => updateSearch(event.target.value)}
-              />
+            <div className="results-summary" role="status">
+              <span>{visibleRecipes.length} {visibleRecipes.length === 1 ? "recipe" : "recipes"}</span>
+              {hasProfile && (
+                <>
+                  <span className="comparison-total is-clear"><ShieldCheck size={14} aria-hidden="true" /> {visibleRecipes.length - visibleConflictCount} with no recorded match</span>
+                  <span className="comparison-total is-conflict"><ShieldAlert size={14} aria-hidden="true" /> {visibleConflictCount} {visibleConflictCount === 1 ? "match" : "matches"}</span>
+                </>
+              )}
             </div>
-          </div>
 
-          <div className="results-summary" role="status">
-            <span>{visibleRecipes.length} {visibleRecipes.length === 1 ? "recipe" : "recipes"}</span>
-            {hasProfile && (
-              <>
-                <span className="comparison-total is-clear"><ShieldCheck size={14} aria-hidden="true" /> {visibleRecipes.length - visibleConflictCount} with no recorded match</span>
-                <span className="comparison-total is-conflict"><ShieldAlert size={14} aria-hidden="true" /> {visibleConflictCount} {visibleConflictCount === 1 ? "match" : "matches"}</span>
-              </>
-            )}
           </div>
 
           <div>
@@ -130,7 +147,7 @@ export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExpl
                 <h3>{search.trim() ? "No recipes match that search" : "No recipes are available"}</h3>
                 {search.trim() && (
                   <>
-                    <p>Try a different recipe name or cuisine.</p>
+                    <p>Try a different dish or region.</p>
                     <button type="button" onClick={() => updateSearch("")} className="action-button">Clear search</button>
                   </>
                 )}
@@ -143,7 +160,7 @@ export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExpl
                   <RecipeCard
                     key={recipe.id}
                     recipe={recipe}
-                    href={`/recipes/${encodeURIComponent(recipe.id)}${profileQuery(selectedAllergens)}`}
+                    href={`/recipes/${encodeURIComponent(recipe.id)}${profileQuery(selectedAllergens, collection)}`}
                     hasProfile={hasProfile}
                   />
                 ))}
@@ -153,13 +170,13 @@ export default function RecipeExplorer({ recipes, initialAllergens }: RecipeExpl
           {pageCount > 1 && (
             <div className="recipe-pagination">
               <p className="recipe-page-range" role="status">
-                {pageStart + 1}–{pageEnd} of {visibleRecipes.length} recipes
+                {pageStart + 1} to {pageEnd} of {visibleRecipes.length} recipes
               </p>
               <RecipePagination page={page} pages={pageCount} onPage={changePage} />
             </div>
           )}
-        </section>
-      </div>
+        </TabsContent>
+      </Tabs>
     </main>
   );
 }
@@ -177,11 +194,6 @@ function RecipeCard({
     <li>
       <Link href={href} className="recipe-card-link" aria-label={`View recipe: ${recipe.name}`}>
         <Card className="recipe-card">
-          <div className="recipe-card-meta">
-            <span>{recipe.cuisine}</span>
-            {recipe.difficulty && <span>{recipe.difficulty}</span>}
-            {recipe.prepMinutes != null && <span><Clock3 size={13} aria-hidden="true" /> {recipe.prepMinutes} min</span>}
-          </div>
           <h3>{recipe.name}</h3>
           {hasProfile && (
             <div className="recipe-card-status">
@@ -193,8 +205,15 @@ function RecipeCard({
             </div>
           )}
           <p>{recipe.description}</p>
-          <div className="recipe-card-action">
-            View recipe <ArrowUpRight size={16} aria-hidden="true" />
+          {(recipe.difficulty || recipe.prepMinutes != null) && (
+            <div className="recipe-card-meta">
+              {recipe.difficulty && <span>{recipe.difficulty}</span>}
+              {recipe.prepMinutes != null && <span><Clock3 size={13} aria-hidden="true" /> {recipe.prepMinutes} min</span>}
+            </div>
+          )}
+          <div className="recipe-card-footer">
+            <span>{recipe.region ?? recipe.cuisine}</span>
+            <span className="recipe-card-action">View recipe</span>
           </div>
         </Card>
       </Link>

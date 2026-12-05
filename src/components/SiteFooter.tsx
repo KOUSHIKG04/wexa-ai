@@ -1,22 +1,28 @@
-import { ArrowUpRight, Leaf } from "lucide-react";
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import BrandLink from "./BrandLink";
 
 export default function SiteFooter() {
+  const pathname = usePathname();
+  if (pathname === "/recipes") return null;
+
   return (
     <footer className="site-footer">
       <div className="site-frame footer-inner">
         <div>
-          <Link href="/" className="wordmark" aria-label="SafePlate home">
-            <Leaf size={19} aria-hidden="true" /> SafePlate
-          </Link>
-          <p>Compare recipes, check ingredients, and explore substitutions.</p>
+          <BrandLink />
+          <p>Check allergens in Indian recipes.</p>
         </div>
         <nav aria-label="Footer navigation">
           <Link href="/recipes">Recipe Network</Link>
           <Link href="/#how-it-works">How it works</Link>
-          <a href="https://github.com/KOUSHIKG04/wexa-ai">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href="https://github.com/KOUSHIKG04/wexa-ai">GitHub</a>
         </nav>
-        <p className="footer-note">Allergen results reflect recorded ingredients and listed alternatives. Check product labels and possible cross-contact.</p>
+      </div>
+      <div className="site-frame footer-display" aria-hidden="true">
+        <span>SafePlate</span>
       </div>
     </footer>
   );

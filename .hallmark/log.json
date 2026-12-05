@@ -1,0 +1,57 @@
+[
+  {
+    "mode": "redesign",
+    "depth": "full",
+    "scope": "site",
+    "shape": "kitchen notebook",
+    "theme": "locked SafePlate",
+    "axes": [
+      "left-aligned",
+      "live product data",
+      "paper surface",
+      "forest accent",
+      "Manrope",
+      "asymmetric hero"
+    ],
+    "hero": "Stage",
+    "nav": "edge-aligned",
+    "footer": "colophon",
+    "imagery": "Kitchen photograph alongside live recipe comparison",
+    "photos": [
+      {
+        "path": "public/kitchen-notebook.webp",
+        "source": "Built-in ImageGen",
+        "prompt": "Create a photorealistic editorial food photograph for SafePlate, a quiet kitchen-notebook website. Wide landscape composition intended to be cropped to a short horizontal banner across an ingredient comparison. Overhead on a light warm off-white kitchen work surface, two small matte ceramic bowls: one with tomato pasta, one with a modest amount of grated Parmesan, with a few cut cherry tomatoes and basil leaves in between. Keep the pasta, Parmesan and tomatoes in the center horizontal third with generous open surface above and below so a wide center crop retains the main objects. Soft north-facing daylight from left, true food color, natural kitchen textures, tasteful practical styling, unretouched cookbook feel. No people, typography, packaging, logos, frames, layouts, iconography, visual effects, or graphics."
+      },
+      {
+        "path": "public/indian-kitchen.webp",
+        "source": "Built-in ImageGen",
+        "prompt": "Photorealistic editorial photograph for an Indian home-cooking recipe comparison page, wide landscape 2:1 composed for a very wide center crop. Overhead two small everyday stainless steel katoris on a warm off-white stone kitchen counter: left palak paneer with clearly visible cubed paneer in deep spinach gravy; right South Indian potato and coconut milk curry with visible potato pieces and a few curry leaves. Add a low, understated scattering of dried red chiles and curry leaves between the katoris. Keep both bowls horizontally centered with room around them and their contents within the middle half vertically. Authentic home-cooked texture, calm natural window light, practical everyday styling, warm ivory and spinach-green palette. No lettering, no people, no logos, no interface or graphic overlay."
+      }
+    ],
+    "entry": "homepage",
+    "fingerprint": "parmesan-dairy-nutritional-yeast",
+    "sections": [
+      "recipe comparison",
+      "how it works",
+      "footer"
+    ],
+    "signature": "ingredient to allergen to suggested swap",
+    "waived": [],
+    "prompt": "Redesign SafePlate using Hallmark and Unslop",
+    "date": "2026-12-03",
+    "review": {
+      "floorFailures": 0,
+      "reflexFindings": 0,
+      "linksKept": 26,
+      "fieldsKept": 10,
+      "handlersKept": 8,
+      "figuresKept": 4,
+      "recipesVerified": 108,
+      "notes": [
+        "The compact pagination ellipsis is decorative. Use the numbered links and previous or next controls to navigate.",
+        "The scrolled homepage word-count note includes the existing How it works copy."
+      ]
+    }
+  }
+]

@@ -1,6 +1,6 @@
 # SafePlate
 
-SafePlate is a graph-powered recipe explorer built with Next.js and CognoDB. It
+SafePlate is an Indian-first graph-powered recipe explorer built with Next.js and CognoDB. It
 shows whether a recipe conflicts with selected allergens and finds safer
 ingredient substitutions through one-hop and two-hop graph traversals.
 
@@ -37,7 +37,7 @@ follow graph-powered substitution paths.
 - See which ingredients connect to selected allergens.
 - Find safe one-hop and two-hop `CAN_REPLACE` substitution paths.
 - Search recipes by name, description, or cuisine. Changing the allergen profile compares the loaded catalog locally.
-- Browse 100 source-linked MyPlate Kitchen recipes in addition to the original eight after seeding.
+- Browse regional Indian recipes by default or switch to the curated Western collection, which includes American, Latin American, and European dishes.
 
 ## Graph model
 
@@ -117,7 +117,7 @@ Do not commit `.env.local`.
 npm run seed
 ```
 
-The seed loads the original recipes and 100 additional entries. It uses parameterized `UNWIND` queries and `MERGE`, so it can be rerun without duplicating data. To add only the 100 catalog entries to an existing SafePlate graph, point `.env.local` at the intended review database and run `npm run seed:catalog`. To clear a dedicated assignment database and reseed:
+The seed loads the original recipes, 100 MyPlate Kitchen entries, and 101 regional Indian recipes. It uses parameterized `UNWIND` queries and `MERGE`, so it can be rerun without duplicating data. To add only the 100 catalog entries to an existing SafePlate graph, point `.env.local` at the intended review database and run `npm run seed:catalog`. Use `npm run seed:india` to add the regional Indian collection without resetting the graph. Use `npm run seed:substitutions` to add or refresh recipe-specific links on an existing catalog. To clear a dedicated assignment database and reseed:
 
 ```bash
 npm run seed:reset
@@ -183,6 +183,8 @@ npm run build
 The catalog is cached for one minute per server instance, and recipe pages stream a loading view while graph data is retrieved. Substitution paths are bounded to two hops and 20 results.
 
 ## Recipe sources
+
+The Indian collection links to published recipes by [Swasthi Shreekanth](https://www.indianhealthyrecipes.com/) and [Dassana Amit](https://www.vegrecipesofindia.com/). The ingredient lists in SafePlate describe the specific versions stored in its graph. Published recipes and packaged products may use different ingredients.
 
 The additional catalog entries use ingredient and quantity data from the [MyPlate Kitchen archive](https://myplate.food/recipes). Each entry links directly to its source for directions and preparation details. The graph records listed ingredients and possible alternatives. For ingredient labels and cross-contact guidance, see [FDA food allergy information](https://www.fda.gov/food/food-labeling-nutrition/food-allergies).
 
