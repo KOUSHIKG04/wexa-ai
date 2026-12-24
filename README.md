@@ -1,12 +1,13 @@
 # SafePlate
 
-SafePlate is an Indian-first graph-powered recipe explorer built with Next.js and CognoDB. It
-shows whether a recipe conflicts with selected allergens and finds safer
-ingredient substitutions through one-hop and two-hop graph traversals.
+SafePlate is an Indian-first, graph-powered recipe explorer built with Next.js and
+CognoDB. It compares 209 recipes against the allergens you avoid, shows which
+ingredients match, and finds substitutions through one-hop and two-hop graph
+traversals.
 
 ## Links
 
-- **Live application:** [wexa-ai-sepia.vercel.app](https://wexa-ai-sepia.vercel.app/)
+- **Live application:** [getsafeplate.vercel.app](https://getsafeplate.vercel.app/)
 - **Demo video:** [Google Drive link - recording](https://drive.google.com/file/d/1piJjsYcMMr-BOFvVmn8ZRgJnIqzBRjGh/view?usp=sharing)
 
 ## Screenshots
@@ -21,23 +22,42 @@ ingredient substitutions through one-hop and two-hop graph traversals.
 
 ### Recipe details and substitutions
 
-![Recipe details showing allergen conflicts and substitutions](public/screenshots/recipe-details.png)
+![Recipe details showing matching ingredients, cooking steps, and substitutions](public/screenshots/recipe-details.png)
 
 ## Use case
 
 People with food allergies need to understand connections between recipes,
 ingredients, allergens, and possible replacements. SafePlate lets a user select
-allergens, compare safe and conflicting recipes, inspect the exact conflict, and
-follow graph-powered substitution paths.
+allergens, compare recipes with and without a recorded match, inspect the
+matching ingredients, and review possible swaps.
 
 ### Features
 
-- Select one or more allergens to create a temporary safety profile.
-- Compare safe and conflicting recipes without hiding either group.
-- See which ingredients connect to selected allergens.
-- Find safe one-hop and two-hop `CAN_REPLACE` substitution paths.
-- Search recipes by name, description, or cuisine. Changing the allergen profile compares the loaded catalog locally.
-- Browse regional Indian recipes by default or switch to the curated Western collection, which includes American, Latin American, and European dishes.
+**Recipe Network**
+
+- Build a temporary allergen profile from nine allergens: Peanut, Dairy, Gluten, Egg, Soy, Shellfish, Sesame, Tree Nut, and Fish.
+- See every recipe labelled "Allergen match" or "No recorded match", with totals for each. Matches are listed first and nothing is hidden.
+- Switch between Indian recipes (the default), Western recipes, and Other cuisines.
+- Search the current collection by dish name, description, cuisine, or region.
+- Page through results 12 recipes at a time.
+
+**Recipe details**
+
+- Check ingredient quantities, optional ingredients, and linked allergens, with matching ingredients highlighted.
+- Follow short cooking steps on the page, with a link to the original recipe where one is recorded.
+- Review substitutions grouped by ingredient and labelled as a direct (one-hop) or indirect (two-hop) swap, with usage notes and references where recorded.
+- Keep the selected allergens and collection when moving between a recipe and the Recipe Network. Both are stored in the URL.
+
+"No recorded match" describes only the data in the graph. It does not guarantee
+that a dish is safe, so check product labels and cross-contact risks.
+
+### Recipe collections
+
+| Collection | Recipes | Contents |
+| --- | --- | --- |
+| Indian recipes | 103 | Regional dishes from across India |
+| Western recipes | 84 | Italian and Mexican recipes, plus selected MyPlate Kitchen entries |
+| Other cuisines | 22 | Thai recipes and the remaining MyPlate Kitchen entries |
 
 ## Graph model
 
@@ -53,17 +73,22 @@ graph LR
 
 | Label | Main properties |
 | --- | --- |
-| `Recipe` | `id`, `name`, `description`, `difficulty`, `prepMinutes` |
+| `Recipe` | `id`, `name`, `description`, `difficulty`, `prepMinutes`, `collection`, `region`, `sourceUrl` |
 | `Ingredient` | `id`, `name` |
 | `Allergen` | `id`, `name` |
 | `Cuisine` | `id`, `name` |
 
 ### Relationships
 
-- `Recipe-[:CONTAINS {quantity, unit, optional}]->Ingredient`
+- `Recipe-[:CONTAINS {quantity, unit, optional, displayName, position}]->Ingredient`
 - `Recipe-[:BELONGS_TO]->Cuisine`
 - `Ingredient-[:TRIGGERS]->Allergen`
-- `ReplacementIngredient-[:CAN_REPLACE {notes}]->Ingredient`
+- `ReplacementIngredient-[:CAN_REPLACE {notes, recipeId, sourceUrl}]->Ingredient`
+
+Some properties are present only on imported recipes. A `CAN_REPLACE`
+relationship with a `recipeId` applies only to that recipe; one without it is a
+general swap. Cooking steps are stored in `src/lib/recipe-methods.json`, not in
+the graph.
 
 ## Why a graph database?
 
@@ -82,8 +107,8 @@ recursive or repeated self-joins that become harder to extend and explain.
 - Parameterized Cypher queries
 
 Prisma and Drizzle are not used because this project uses a graph database.
-CognoDB is accessed from server-side Next.js Route Handlers through the official
-Neo4j JavaScript driver.
+CognoDB is accessed only on the server, from Server Components and Route Handlers,
+through the official Neo4j JavaScript driver.
 
 ## Local setup
 
@@ -117,7 +142,18 @@ Do not commit `.env.local`.
 npm run seed
 ```
 
-The seed loads the original recipes, 100 MyPlate Kitchen entries, and 101 regional Indian recipes. It uses parameterized `UNWIND` queries and `MERGE`, so it can be rerun without duplicating data. To add only the 100 catalog entries to an existing SafePlate graph, point `.env.local` at the intended review database and run `npm run seed:catalog`. Use `npm run seed:india` to add the regional Indian collection without resetting the graph. Use `npm run seed:substitutions` to add or refresh recipe-specific links on an existing catalog. To clear a dedicated assignment database and reseed:
+The seed loads 8 original recipes, 100 MyPlate Kitchen entries, 101 regional Indian recipes, and recipe-specific substitutions. It uses parameterized `UNWIND` queries and `MERGE`, so it can be rerun without duplicating data.
+
+To update part of an existing SafePlate graph, use one of these commands:
+
+| Command | What it loads |
+| --- | --- |
+| `npm run seed:catalog` | MyPlate Kitchen entries and recipe-specific substitutions |
+| `npm run seed:india` | Regional Indian recipes and recipe-specific substitutions |
+| `npm run seed:substitutions` | Recipe-specific substitutions only |
+
+To clear a dedicated database and reseed it, run the command below. **It deletes
+every node and relationship in the connected database.**
 
 ```bash
 npm run seed:reset
@@ -131,42 +167,63 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Landing page and a short guide |
+| `/recipes` | Recipe Network |
+| `/recipes/[id]` | Recipe details and substitutions |
+| `GET /api/recipes` | All recipes compared with the selected allergens |
+| `GET /api/recipes/[id]` | One recipe with its substitutions |
+| `GET /api/health` | Database connection check |
+
+The recipe pages and recipe APIs accept a repeated `allergen` parameter, for
+example `/recipes?allergen=Dairy&allergen=Tree%20Nut`. The pages also accept
+`collection=western` or `collection=other`; Indian recipes are the default.
+
 ## Main queries
 
 ### Recipe safety comparison
 
-Loads each recipe and its connected allergens once. The Recipe Network calculates `hasConflict` and `matchedAllergens` locally as the user changes their profile, and the recipe API applies the same comparison server-side. Matching and unmatched recipes remain visible.
+Loads each recipe and its connected allergens once. The Recipe Network calculates `hasConflict` and `matchedAllergens` locally as the user changes their profile, and the recipe API applies the same comparison server-side. Recipes with and without a match remain visible.
 
 ### Recipe details
 
 Traverses `Recipe -> CONTAINS -> Ingredient -> TRIGGERS -> Allergen` and returns
-ingredient quantities, units, optional flags, and allergen connections for one
-parameterized `$recipeId`.
+ingredient quantities, units, optional flags, allergen connections, region, and
+source link for one parameterized `$recipeId`.
 
-### Multi-hop safe substitutions
+### Multi-hop substitutions
 
 The substitution query starts with an ingredient that triggers a selected
-allergen, traverses one or two `CAN_REPLACE` relationships, and rejects any
-replacement that triggers another selected allergen.
+allergen and follows one or two `CAN_REPLACE` relationships. Recipe-specific
+links are used only as direct swaps for their own recipe. The server then removes
+any replacement that triggers another selected allergen.
+
+This is the core of the query. The full version in
+[`src/lib/queries.ts`](src/lib/queries.ts) also returns notes and references and
+removes duplicate candidates.
 
 ```cypher
-MATCH (r:Recipe {id: $recipeId})-[:CONTAINS]->(unsafe:Ingredient)
+MATCH (r:Recipe {id: $recipeId})-[used:CONTAINS]->(unsafe:Ingredient)
 MATCH (unsafe)-[:TRIGGERS]->(blocked:Allergen)
 WHERE blocked.name IN $excludedAllergens
 
 MATCH path = (replacement:Ingredient)-[:CAN_REPLACE*1..2]->(unsafe)
-WHERE NOT EXISTS {
-  MATCH (replacement)-[:TRIGGERS]->(replacementAllergen:Allergen)
-  WHERE replacementAllergen.name IN $excludedAllergens
-}
+WHERE replacement <> unsafe
+  AND all(edge IN relationships(path) WHERE
+    edge.recipeId IS NULL OR (length(path) = 1 AND edge.recipeId = r.id)
+  )
 
-RETURN DISTINCT
-  unsafe.name AS unsafeIngredient,
+OPTIONAL MATCH (replacement)-[:TRIGGERS]->(replacementAllergen:Allergen)
+
+RETURN
+  coalesce(used.displayName, unsafe.name) AS unsafeIngredient,
   blocked.name AS allergen,
   replacement.name AS replacement,
+  collect(DISTINCT replacementAllergen.name) AS replacementAllergens,
   length(path) AS hops
-ORDER BY hops, replacement
-LIMIT 20
 ```
 
 All user-controlled values are passed as Cypher parameters instead of being
@@ -180,13 +237,13 @@ npx tsc --noEmit
 npm run build
 ```
 
-The catalog is cached for one minute per server instance, and recipe pages stream a loading view while graph data is retrieved. Substitution paths are bounded to two hops and 20 results.
+The catalog is cached for one minute per server instance, and recipe pages stream a loading view while graph data is retrieved. Substitution paths are bounded to two hops.
 
 ## Recipe sources
 
 The Indian collection links to published recipes by [Swasthi Shreekanth](https://www.indianhealthyrecipes.com/) and [Dassana Amit](https://www.vegrecipesofindia.com/). The ingredient lists in SafePlate describe the specific versions stored in its graph. Published recipes and packaged products may use different ingredients.
 
-The additional catalog entries use ingredient and quantity data from the [MyPlate Kitchen archive](https://myplate.food/recipes). Each entry links directly to its source for directions and preparation details. The graph records listed ingredients and possible alternatives. For ingredient labels and cross-contact guidance, see [FDA food allergy information](https://www.fda.gov/food/food-labeling-nutrition/food-allergies).
+The MyPlate Kitchen entries use ingredient and quantity data from the [MyPlate Kitchen archive](https://myplate.food/recipes). Each entry links directly to its source for directions and preparation details. The graph records listed ingredients and possible alternatives. For ingredient labels and cross-contact guidance, see [FDA food allergy information](https://www.fda.gov/food/food-labeling-nutrition/food-allergies).
 
 ## Deployment
 
